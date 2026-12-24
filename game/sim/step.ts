@@ -9,9 +9,10 @@
  * 6. figures
  * 7. balls which are gone are removed
  *
- * Steps 4-7 follow `frameloop` of Snowcraft1Rewrite.as. Two things are deliberately different:
+ * Steps 4-7 follow `frameloop` of Snowcraft1Rewrite.as. Three things are deliberately different:
  * - the original removes balls by indexes which shift during the removal and sometimes drops a wrong ball,
- * - there a figure released outside of its own shape sticks to the mouse, here every release throws.
+ * - there a figure released outside of its own shape sticks to the mouse, here every release throws,
+ * - there the next level starts right after the last hit and its tune covers the sound of the last figure.
  */
 import { SHADOW_CLIP, SOUNDS_CLIP, TITLES_CLIP } from "../content/clips.ts";
 import { AGAIN_BUTTON, CREDITS_BUTTON, SECTIONS, type Rect } from "../content/titles.ts";
@@ -183,6 +184,10 @@ function updateHover(context: Context): void {
 function checkProgress(context: Context): void {
   const { state } = context;
   if (state.over === null && greens(state).every(({ dead }) => dead)) {
+    // the level is won: let the last figure be heard, balls still in the air can't turn it into a defeat
+    if (state.tick < state.outSoundEnd) {
+      return;
+    }
     if (state.level === state.levels.length) {
       finish(context, true);
     } else {

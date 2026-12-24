@@ -3,12 +3,12 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fadeAt } from "../render/draw.ts";
 import { GREEN_CLIP, RED_CLIP, SHADOW_CLIP, SOUNDS_CLIP } from "./clips.ts";
 import { LEVELS } from "./levels.ts";
-import { SOUNDS } from "./sounds.ts";
+import { OUT_SOUNDS, SOUNDS } from "./sounds.ts";
 import { GREEN_FRAMES, IMAGES, RED_FRAMES, SHADOW_FRAMES } from "./sprites.ts";
 
 describe("content", () => {
@@ -31,6 +31,13 @@ describe("content", () => {
     assert.deepStrictEqual(Object.keys(SOUNDS), Object.keys(SOUNDS_CLIP.labels));
     for (const file of [...Object.values(SOUNDS).map((sound) => sound.file), ...Object.values(IMAGES)]) {
       assert.ok(existsSync(join(import.meta.dirname, "../assets", file)), file);
+    }
+  });
+
+  it("lengths of sounds the next level waits for match the files (constant 16 kbit/s)", () => {
+    for (const { name, ms } of OUT_SOUNDS) {
+      const { size } = statSync(join(import.meta.dirname, "../assets", SOUNDS[name]!.file));
+      assert.strictEqual((size * 8) / 16, ms, name);
     }
   });
 

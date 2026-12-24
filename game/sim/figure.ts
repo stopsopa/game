@@ -5,7 +5,8 @@
  * One hit makes the figure dazed for a moment, the second one takes it out. Computer figures are in ai.ts.
  */
 import { GREEN_CLIP, METER_CLIP, RED_CLIP } from "../content/clips.ts";
-import { ARRIVE, GREEN, RED, RED_LINE, STAGE } from "../content/tuning.ts";
+import { OUT_SOUNDS } from "../content/sounds.ts";
+import { ARRIVE, GREEN, RED, RED_LINE, STAGE, TICKS_PER_SECOND } from "../content/tuning.ts";
 import { throwBall } from "./ball.ts";
 import { clampToSide, type Point } from "./bounds.ts";
 import { advanceClip, createClip } from "./clip.ts";
@@ -107,7 +108,9 @@ export function takeOut(context: Context, figure: Figure): void {
   figure.dead = true;
   figure.depth = ++state.nextDepth.ground;
   pose(context, figure, "dead", true);
-  playSound(context, `kids${Math.max(1, Math.ceil(random(state.rng) * 3))}`);
+  const { name, ms } = OUT_SOUNDS[Math.floor(random(state.rng) * OUT_SOUNDS.length)]!;
+  playSound(context, name);
+  state.outSoundEnd = Math.max(state.outSoundEnd, state.tick + Math.ceil((ms * TICKS_PER_SECOND) / 1000));
   events.push({ type: "out", id: figure.id, team: figure.team });
 }
 

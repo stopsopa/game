@@ -4,6 +4,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
 import { AGAIN_BUTTON, CREDITS_BUTTON } from "../content/titles.ts";
+import { OUT_SOUNDS } from "../content/sounds.ts";
 import { LEVEL_COUNT, LEVELS } from "../content/levels.ts";
 import { RED_LINE } from "../content/tuning.ts";
 import { playBot } from "./bot.ts";
@@ -15,7 +16,7 @@ type Player = (state: GameState) => Intent[];
 const idle: Player = () => [];
 
 /** A seed with which the bot wins all levels. */
-const WINNING_SEED = 2;
+const WINNING_SEED = 11;
 
 function checkInvariants(state: GameState): void {
   for (const figure of state.figures) {
@@ -95,6 +96,39 @@ describe("simulation", () => {
     assert.strictEqual(hits, everybody * 3);
     const bonus = Math.round(1800 - (state.tick - state.startTick) / 20);
     assert.strictEqual(state.score, hits * 10 + bonus);
+  });
+
+  it("next level and the final win wait until the sound of the last figure ends", () => {
+    const state = createState(WINNING_SEED);
+    let soundEnd = 0;
+    let transitions = 0;
+    while (state.over === null) {
+      for (const event of step(state, playBot(state))) {
+        const isNext = (event.type === "level" && event.level > 1) || event.type === "over";
+        if (isNext) {
+          transitions++;
+          assert.strictEqual(state.tick, Math.ceil(soundEnd));
+        }
+        const sound = event.type === "sound" && OUT_SOUNDS.find(({ name }) => name === event.name);
+        if (sound) {
+          soundEnd = Math.max(soundEnd, state.tick + sound.ms / 50);
+        }
+      }
+    }
+    assert.strictEqual(transitions, 9);
+  });
+
+  it("all figures of the player lost while waiting for the next level: the level is still won", () => {
+    const state = createState(1);
+    step(state);
+    for (const figure of state.figures) {
+      figure.dead = true;
+    }
+    state.outSoundEnd = state.tick + 3;
+    wait(state, 2);
+    assert.deepStrictEqual([state.level, state.over], [1, null]);
+    step(state);
+    assert.deepStrictEqual([state.level, state.over], [2, null]);
   });
 
   it("random clicking breaks nothing", () => {

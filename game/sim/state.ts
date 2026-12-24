@@ -92,6 +92,8 @@ export type GameState = {
   startTick: number;
   score: number;
   over: "win" | "lose" | null;
+  /** tick at which sounds of figures taken out have ended, a finished level waits for it */
+  outSoundEnd: number;
   figures: Figure[];
   balls: Ball[];
   sounds: ClipState;
@@ -119,6 +121,7 @@ export function createState(seed: number, level = 1): GameState {
     startTick: 0,
     score: 0,
     over: null,
+    outSoundEnd: 0,
     figures: [],
     balls: [],
     sounds: createClip(SOUNDS_CLIP, { rng }),

@@ -17,3 +17,10 @@ export const SOUNDS: Record<string, { id: number; file: string }> = {
   halaluja: { id: 83, file: "sounds/halaluja.mp3" },
   laugh2: { id: 84, file: "sounds/laugh2.mp3" },
 };
+
+/** Sounds of a figure taken out, with the length of the file. The next level waits until the last one ends. */
+export const OUT_SOUNDS = [
+  { name: "kids1", ms: 728 },
+  { name: "kids2", ms: 832 },
+  { name: "kids3", ms: 1040 },
+];
