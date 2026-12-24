@@ -100,6 +100,8 @@ export type GameState = {
   balls: Ball[];
   sounds: ClipState;
   titles: ClipState;
+  /** figures of the player are not kept on their side of the diagonal */
+  freeMove: boolean;
   pointer: Point;
   /** id of the figure held by the player */
   held: number | null;
@@ -129,6 +131,7 @@ export function createState(seed: number, level = 1, roundEndPauseMs = 0): GameS
     balls: [],
     sounds: createClip(SOUNDS_CLIP, { rng }),
     titles: createClip(TITLES_CLIP, { rng }),
+    freeMove: false,
     pointer: { x: -1000, y: -1000 },
     held: null,
     hover: null,

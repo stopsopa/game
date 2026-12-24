@@ -52,6 +52,15 @@ main {
     margin-left: auto;
   }
 
+  .toggles {
+    margin-top: 16px;
+    font-size: 14px;
+
+    label {
+      cursor: pointer;
+    }
+  }
+
   #status:empty {
     display: none;
   }

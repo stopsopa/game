@@ -36,9 +36,15 @@
         </div>
         <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
       </div>
+      <div class="gcp-css toggles">
+        <label>
+          <input type="checkbox" id="free-move" data-testid="game-free-move" disabled /> Move over the entire board
+        </label>
+      </div>
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
+      import { params } from "./demo/params.js";
       import { makeResizable } from "./demo/resize.js";
       import { mount } from "./game.js";
 
@@ -47,12 +53,14 @@
       const pause = byId("pause");
       const mute = byId("mute");
       const restart = byId("restart");
+      const freeMove = byId("free-move");
       makeResizable({ handle: byId("resize"), box: byId("game"), target: document.querySelector("main") });
 
       const speeds = [...byId("speeds").querySelectorAll("button")];
 
       try {
         const game = await mount(byId("game"), {
+          freeMove: params.getParams().freeMove,
           onProgress: (done) => {
             status.textContent = `Loading ${Math.round(done * 100)}%`;
           },
@@ -78,6 +86,16 @@
           }
         });
 
+        // the url is the state: controls write to it, everything else reads from it
+        const applyParams = () => {
+          const { freeMove: isFree } = params.getParams();
+          freeMove.checked = isFree;
+          game.setFreeMove(isFree);
+        };
+        params.subscribe(applyParams);
+        applyParams();
+        freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
+
         let muted = false;
         mute.addEventListener("click", () => {
           muted = !muted;
@@ -95,8 +113,8 @@
           });
         }
 
-        for (const button of [pause, mute, restart, ...speeds]) {
-          button.disabled = false;
+        for (const control of [pause, mute, restart, ...speeds, freeMove]) {
+          control.disabled = false;
         }
       } catch (error) {
         status.textContent = `The game can't start: ${error.message}`;

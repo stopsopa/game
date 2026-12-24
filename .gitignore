@@ -3,3 +3,5 @@ node_modules
 # build output: every game/**/*.ts is transpiled to *.js right next to it (xx build)
 game/**/*.js
 xx_generated.sh
+# library used by the demo page, not a build output
+!game/demo/queryparams/core/*.js

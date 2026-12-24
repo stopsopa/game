@@ -28,6 +28,8 @@ export type MountOptions = {
   level?: number;
   speed?: number;
   muted?: boolean;
+  /** figures of the player can go everywhere, not only to their side of the diagonal */
+  freeMove?: boolean;
   /** loading, from 0 to 1 */
   onProgress?: (done: number) => void;
   /** everything what happens in the game: throws, hits, levels, the end */
@@ -42,6 +44,8 @@ export type Game = {
   restart: () => void;
   setSpeed: (speed: number) => void;
   setMuted: (muted: boolean) => void;
+  /** can be changed during the game */
+  setFreeMove: (freeMove: boolean) => void;
 };
 
 function createCanvas(parent: HTMLElement): HTMLCanvasElement {
@@ -70,8 +74,9 @@ function pinSize(canvas: HTMLCanvasElement): void {
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
   const settings = await loadSettings();
   const { seed = Math.floor(Math.random() * 2 ** 32), level = settings.level, speed = 1 } = options;
-  const { muted = false, onProgress, onEvent } = options;
+  const { muted = false, freeMove = false, onProgress, onEvent } = options;
   const state = createState(seed, level, settings.roundEndPauseMs);
+  state.freeMove = freeMove;
 
   const isGivenCanvas = target instanceof HTMLCanvasElement;
   const canvas = isGivenCanvas ? target : createCanvas(target);
@@ -155,6 +160,9 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
     },
     setSpeed: loop.setSpeed,
     setMuted: audio.setMuted,
+    setFreeMove(value) {
+      state.freeMove = value;
+    },
     destroy() {
       loop.stop();
       observer.disconnect();

@@ -202,6 +202,10 @@ export function stepRed(context: Context, figure: RedFigure): void {
       x: Math.min(Math.max(state.pointer.x, 0), STAGE.width),
       y: Math.min(Math.max(state.pointer.y, 0), STAGE.height),
     };
-    Object.assign(figure, clampToSide(RED_LINE, inside, "right"));
+    Object.assign(figure, inside);
+  }
+  // every tick, not only while dragging: switching freeMove off brings back figures left on the other side
+  if (!state.freeMove) {
+    Object.assign(figure, clampToSide(RED_LINE, figure, "right"));
   }
 }

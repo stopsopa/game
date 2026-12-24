@@ -67,6 +67,22 @@ describe("figure of the player", () => {
     assert.deepStrictEqual([figure!.x, figure!.y], [592, 0]);
   });
 
+  it("freeMove: goes over the entire board, comes back to its side when switched off", () => {
+    const state = ready();
+    const [figure] = reds(state);
+    state.freeMove = true;
+    run(state, 1, [press(figure!), { type: "move", x: 50, y: 100 }]);
+    run(state, 3, [{ type: "release" }]);
+    assert.deepStrictEqual([figure!.x, figure!.y], [50, 100]);
+    run(state, 1, [press(figure!), { type: "move", x: -50, y: 400 }]);
+    assert.deepStrictEqual([figure!.x, figure!.y], [0, 320]);
+    run(state, 1, [{ type: "move", x: 50, y: 100 }]);
+    run(state, 1, [{ type: "release" }]);
+    state.freeMove = false;
+    run(state, 1);
+    assert.deepStrictEqual([figure!.x, figure!.y], [lineX(RED_LINE, 100), 100]);
+  });
+
   it("pressed figure goes above the others", () => {
     const state = ready();
     const [figure, ...others] = reds(state);
