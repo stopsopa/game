@@ -1,0 +1,22 @@
+{
+  // Typecheck config (xx type). Covers game sources and their tests.
+  // Sources import siblings as "./x.ts": node runs them directly (type stripping),
+  // tsconfig.build.json emits "./x.js" next to each file for the browser.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["game/**/*.ts"],
+  "exclude": ["node_modules", "__linked", "decompiled"]
+}

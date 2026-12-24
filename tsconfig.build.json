@@ -1,0 +1,10 @@
+{
+  // Build config (xx build, xx dev): emits x.js right next to every x.ts, native esm, no bundling.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "types": []
+  },
+  "include": ["game/**/*.ts"],
+  "exclude": ["node_modules", "__linked", "decompiled", "game/**/*.test.ts"]
+}

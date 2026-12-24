@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+# build output: every game/**/*.ts is transpiled to *.js right next to it (xx build)
+game/**/*.js
+xx_generated.sh

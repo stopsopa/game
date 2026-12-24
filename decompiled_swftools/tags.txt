@@ -1,0 +1,1363 @@
+[HEADER]        File version: 8
+[HEADER]        File is zlib compressed. Ratio: 06%
+[HEADER]        File size: 7246629
+[HEADER]        Frame rate: 20.000000
+[HEADER]        Frame count: 5
+[HEADER]        Movie width: 592.00
+[HEADER]        Movie height: 320.00
+[045]         4 FILEATTRIBUTES
+[009]         3 SETBACKGROUNDCOLOR (cc/cc/cc)
+[018]        31 PROTECT 
+[002]        30 DEFINESHAPE defines id 0001
+[027]         4 DEFINESPRITE defines id 0002
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0001 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[023]      2611 DEFINEBITSJPEG3 defines id 0003
+[002]        50 DEFINESHAPE defines id 0004
+[027]         4 DEFINESPRITE defines id 0005
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         9          PLACEOBJECT2 places id 0004 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[024]       327 DEFINEBITSLOSSLESS2 defines id 0006 image 63x49 (32 bpp)
+[002]        50 DEFINESHAPE defines id 0007
+[027]         4 DEFINESPRITE defines id 0008
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0007 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[038]        20 EXPORTASSETS
+                exports 0008 as "selectioncircle"
+[002]        64 DEFINESHAPE defines id 0009
+[027]         4 DEFINESPRITE defines id 0010
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0009 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[024]      6795 DEFINEBITSLOSSLESS2 defines id 0011 image 450x160 (32 bpp)
+[002]        53 DEFINESHAPE defines id 0012
+[027]         4 DEFINESPRITE defines id 0013
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[002]        28 DEFINESHAPE defines id 0014
+[027]         4 DEFINESPRITE defines id 0015
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0014 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[002]        28 DEFINESHAPE defines id 0016
+[027]         4 DEFINESPRITE defines id 0017
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0016 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[002]        28 DEFINESHAPE defines id 0018
+[027]         4 DEFINESPRITE defines id 0019
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        22          PLACEOBJECT2 places id 0002 at depth 0001
+[01a]         6          PLACEOBJECT2 places id 0015 at depth 0004
+[001]         0          SHOWFRAME 1-2 (00:00:00,000-00:00:00,050)
+[01a]        10          PLACEOBJECT2 places id 0015 at depth 0006
+[001]         0          SHOWFRAME 3-4 (00:00:00,100-00:00:00,150)
+[01a]        11          PLACEOBJECT2 places id 0017 at depth 0008
+[001]         0          SHOWFRAME 5-6 (00:00:00,200-00:00:00,250)
+[01a]        11          PLACEOBJECT2 places id 0017 at depth 0010
+[001]         0          SHOWFRAME 7-8 (00:00:00,300-00:00:00,350)
+[01a]        11          PLACEOBJECT2 places id 0017 at depth 0012
+[001]         0          SHOWFRAME 9-10 (00:00:00,400-00:00:00,450)
+[01a]        11          PLACEOBJECT2 places id 0017 at depth 0014
+[001]         0          SHOWFRAME 11-12 (00:00:00,500-00:00:00,550)
+[01a]        11          PLACEOBJECT2 places id 0017 at depth 0016
+[001]         0          SHOWFRAME 13-14 (00:00:00,600-00:00:00,650)
+[00c]         2          DOACTION
+[01a]         6          PLACEOBJECT2 places id 0018 at depth 0003
+[001]         0          SHOWFRAME 15 (00:00:00,700)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0020
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0021
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0022
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0023
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0024
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0025
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0026
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0027
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        16          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0028
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        19          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0029
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        16          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0012 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0030
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0004 at depth 0001
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0002 (clip to 0005)
+[01a]         9          PLACEOBJECT2 places id 0012 at depth 0004
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0031
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0004 at depth 0001
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0002 (clip to 0005)
+[01a]         6          PLACEOBJECT2 places id 0012 at depth 0004
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0032
+[02d]         4          SOUNDSTREAMHEAD2
+[00c]        29          DOACTION
+[02b]         5          FRAMELABEL "rest"
+[01a]        21          PLACEOBJECT2 places id 0002 at depth 0001
+[046]        11          PLACEOBJECT3 places id 0005 at depth 0003
+[01a]        24          PLACEOBJECT2 places id 0008 at depth 0005 name "selectioncircle"
+[01a]         9          PLACEOBJECT2 places id 0013 at depth 0007
+[01a]        15          PLACEOBJECT2 places id 0019 at depth 0013 name "meter"
+[001]         0          SHOWFRAME 1 (00:00:00,000) (label "rest")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]        42          DOACTION
+[02b]         6          FRAMELABEL "ready"
+[01a]        11          PLACEOBJECT2 places id 0020 at depth 0007
+[001]         0          SHOWFRAME 2 (00:00:00,050) (label "ready")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]        71          DOACTION
+[02b]         5          FRAMELABEL "cock"
+[01a]        11          PLACEOBJECT2 places id 0021 at depth 0007
+[001]         0          SHOWFRAME 3 (00:00:00,100) (label "cock")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]        29          DOACTION
+[02b]         5          FRAMELABEL "toss"
+[01a]        11          PLACEOBJECT2 places id 0022 at depth 0007
+[001]         0          SHOWFRAME 4 (00:00:00,150) (label "toss")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]         2          DOACTION
+[02b]         9          FRAMELABEL "hitdazed"
+[01a]        11          PLACEOBJECT2 places id 0023 at depth 0007
+[001]         0          SHOWFRAME 5 (00:00:00,200) (label "hitdazed")
+[001]         0          SHOWFRAME 6 (00:00:00,250)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]        29          DOACTION
+[02b]         6          FRAMELABEL "dazed"
+[01a]        11          PLACEOBJECT2 places id 0024 at depth 0007
+[001]         0          SHOWFRAME 7 (00:00:00,300) (label "dazed")
+[001]         0          SHOWFRAME 8-9 (00:00:00,350-00:00:00,400)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[01a]        11          PLACEOBJECT2 places id 0025 at depth 0007
+[001]         0          SHOWFRAME 10-12 (00:00:00,450-00:00:00,550)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[01a]        11          PLACEOBJECT2 places id 0026 at depth 0007
+[001]         0          SHOWFRAME 13-14 (00:00:00,600-00:00:00,650)
+[00c]        11          DOACTION
+[001]         0          SHOWFRAME 15 (00:00:00,700)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]        29          DOACTION
+[02b]         5          FRAMELABEL "dead"
+[01a]        11          PLACEOBJECT2 places id 0023 at depth 0007
+[001]         0          SHOWFRAME 16 (00:00:00,750) (label "dead")
+[001]         0          SHOWFRAME 17 (00:00:00,800)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]       107          DOACTION
+[01a]        11          PLACEOBJECT2 places id 0027 at depth 0007
+[001]         0          SHOWFRAME 18-19 (00:00:00,850-00:00:00,900)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[01a]        11          PLACEOBJECT2 places id 0028 at depth 0007
+[001]         0          SHOWFRAME 20 (00:00:00,950)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[01a]        11          PLACEOBJECT2 places id 0029 at depth 0007
+[001]         0          SHOWFRAME 21-23 (00:00:00,1000-00:00:01,100)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[00c]         2          DOACTION
+[02b]         5          FRAMELABEL "walk"
+[01a]        11          PLACEOBJECT2 places id 0030 at depth 0007
+[001]         0          SHOWFRAME 24 (00:00:01,150) (label "walk")
+[001]         0          SHOWFRAME 25 (00:00:01,200)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0007
+[01a]        11          PLACEOBJECT2 places id 0031 at depth 0007
+[001]         0          SHOWFRAME 26 (00:00:01,250)
+[00c]        10          DOACTION
+[001]         0          SHOWFRAME 27-28 (00:00:01,300-00:00:01,350)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0005
+[001]         0          SHOWFRAME 29-35 (00:00:01,400-00:00:01,700)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0013
+[001]         0          SHOWFRAME 36 (00:00:01,750)
+[000]         0          END
+[038]        13 EXPORTASSETS
+                exports 0032 as "reddudie"
+[008]       574 JPEGTABLES
+[006]       972 DEFINEBITSJPEG defines id 0033
+[002]        45 DEFINESHAPE defines id 0034
+[027]         4 DEFINESPRITE defines id 0035
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         6          PLACEOBJECT2 places id 0034 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[038]        13 EXPORTASSETS
+                exports 0035 as "snowball"
+[006]       836 DEFINEBITSJPEG defines id 0036
+[002]        45 DEFINESHAPE defines id 0037
+[014]       764 DEFINEBITSLOSSLESS defines id 0038 image 16x7 (8 bpp)
+[002]        32 DEFINESHAPE defines id 0039
+[027]         4 DEFINESPRITE defines id 0040
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0039 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[006]      1019 DEFINEBITSJPEG defines id 0041
+[002]        32 DEFINESHAPE defines id 0042
+[027]         4 DEFINESPRITE defines id 0043
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0042 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[006]      1133 DEFINEBITSJPEG defines id 0044
+[002]        32 DEFINESHAPE defines id 0045
+[022]        13 DEFINEBUTTON2 defines id 0046
+[027]         4 DEFINESPRITE defines id 0047
+[02d]         4          SOUNDSTREAMHEAD2
+[046]         8          PLACEOBJECT3 places id 0046 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0048
+[02d]         4          SOUNDSTREAMHEAD2
+[00c]         2          DOACTION
+[01a]         6          PLACEOBJECT2 places id 0037 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[02b]         5          FRAMELABEL "land"
+[046]        13          PLACEOBJECT3 places id 0040 at depth 0001
+[001]         0          SHOWFRAME 2 (00:00:00,050) (label "land")
+[001]         0          SHOWFRAME 3 (00:00:00,100)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[046]        13          PLACEOBJECT3 places id 0043 at depth 0001
+[001]         0          SHOWFRAME 4-5 (00:00:00,150-00:00:00,200)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01a]        11          PLACEOBJECT2 places id 0047 at depth 0001
+[001]         0          SHOWFRAME 6-7 (00:00:00,250-00:00:00,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 8-9 (00:00:00,350-00:00:00,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 10-14 (00:00:00,450-00:00:00,650)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[00c]         2          DOACTION
+[001]         0          SHOWFRAME 15 (00:00:00,700)
+[000]         0          END
+[038]        19 EXPORTASSETS
+                exports 0048 as "snowballshadow"
+[024]      9466 DEFINEBITSLOSSLESS2 defines id 0049 image 450x200 (32 bpp)
+[002]        54 DEFINESHAPE defines id 0050
+[027]         4 DEFINESPRITE defines id 0051
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0052
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0053
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0054
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0055
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0056
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0057
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0058
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0059
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0060
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0061
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0062
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        16          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0063
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        16          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0064
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        16          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0065
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0066
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]        10          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0067
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         9          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0068
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0010 at depth 0001 (clip to 0004)
+[01a]         6          PLACEOBJECT2 places id 0050 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0069
+[02d]         4          SOUNDSTREAMHEAD2
+[02b]         5          FRAMELABEL "walk"
+[046]        11          PLACEOBJECT3 places id 0005 at depth 0001
+[01a]         9          PLACEOBJECT2 places id 0051 at depth 0003
+[001]         0          SHOWFRAME 1 (00:00:00,000) (label "walk")
+[001]         0          SHOWFRAME 2-3 (00:00:00,050-00:00:00,100)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]        11          PLACEOBJECT2 places id 0052 at depth 0003
+[001]         0          SHOWFRAME 4-5 (00:00:00,150-00:00:00,200)
+[00c]        10          DOACTION
+[001]         0          SHOWFRAME 6 (00:00:00,250)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         6          FRAMELABEL "ready"
+[01a]        11          PLACEOBJECT2 places id 0053 at depth 0003
+[001]         0          SHOWFRAME 7 (00:00:00,300) (label "ready")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         8          FRAMELABEL "balling"
+[01a]        11          PLACEOBJECT2 places id 0054 at depth 0003
+[001]         0          SHOWFRAME 8 (00:00:00,350) (label "balling")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         5          FRAMELABEL "cock"
+[01a]        11          PLACEOBJECT2 places id 0055 at depth 0003
+[001]         0          SHOWFRAME 9 (00:00:00,400) (label "cock")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         5          FRAMELABEL "toss"
+[01a]        11          PLACEOBJECT2 places id 0056 at depth 0003
+[001]         0          SHOWFRAME 10 (00:00:00,450) (label "toss")
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]        17          DOACTION
+[02b]         4          FRAMELABEL "hit"
+[01a]        11          PLACEOBJECT2 places id 0057 at depth 0003
+[001]         0          SHOWFRAME 11 (00:00:00,500) (label "hit")
+[001]         0          SHOWFRAME 12 (00:00:00,550)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]        11          PLACEOBJECT2 places id 0058 at depth 0003
+[001]         0          SHOWFRAME 13-16 (00:00:00,600-00:00:00,750)
+[00c]        29          DOACTION
+[02b]        11          FRAMELABEL "midrecover"
+[001]         0          SHOWFRAME 17 (00:00:00,800) (label "midrecover")
+[001]         0          SHOWFRAME 18-25 (00:00:00,850-00:00:01,200)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]        11          PLACEOBJECT2 places id 0059 at depth 0003
+[001]         0          SHOWFRAME 26-30 (00:00:01,250-00:00:01,450)
+[00c]        37          DOACTION
+[001]         0          SHOWFRAME 31-32 (00:00:01,500-00:00:01,550)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         5          FRAMELABEL "down"
+[01a]        11          PLACEOBJECT2 places id 0060 at depth 0003
+[001]         0          SHOWFRAME 33 (00:00:01,600) (label "down")
+[001]         0          SHOWFRAME 34 (00:00:01,650)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]         7          PLACEOBJECT2 moves object at depth 0001
+[01a]        11          PLACEOBJECT2 places id 0061 at depth 0003
+[001]         0          SHOWFRAME 35 (00:00:01,700)
+[00c]        14          DOACTION
+[001]         0          SHOWFRAME 36-56 (00:00:01,750-00:00:02,750)
+[00c]        16          DOACTION
+[001]         0          SHOWFRAME 57 (00:00:02,800)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]         2          DOACTION
+[02b]         5          FRAMELABEL "dead"
+[01a]         7          PLACEOBJECT2 moves object at depth 0001
+[01a]        11          PLACEOBJECT2 places id 0060 at depth 0003
+[001]         0          SHOWFRAME 58 (00:00:02,850) (label "dead")
+[001]         0          SHOWFRAME 59 (00:00:02,900)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]       130          DOACTION
+[01a]        11          PLACEOBJECT2 places id 0062 at depth 0001
+[001]         0          SHOWFRAME 60-61 (00:00:02,950-00:00:02,1000)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01a]        11          PLACEOBJECT2 places id 0063 at depth 0001
+[001]         0          SHOWFRAME 62 (00:00:03,050)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01a]        11          PLACEOBJECT2 places id 0064 at depth 0001
+[001]         0          SHOWFRAME 63 (00:00:03,100)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[01a]        11          PLACEOBJECT2 places id 0065 at depth 0001
+[001]         0          SHOWFRAME 64 (00:00:03,150)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0001
+[02b]         4          FRAMELABEL "yea"
+[046]        13          PLACEOBJECT3 places id 0005 at depth 0001
+[01a]        11          PLACEOBJECT2 places id 0066 at depth 0003
+[001]         0          SHOWFRAME 65 (00:00:03,200) (label "yea")
+[001]         0          SHOWFRAME 66-68 (00:00:03,250-00:00:03,350)
+[01a]         7          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 69-70 (00:00:03,400-00:00:03,450)
+[01a]         7          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 71-73 (00:00:03,500-00:00:03,600)
+[00c]       107          DOACTION
+[02b]         8          FRAMELABEL "yealoop"
+[01a]         7          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 74 (00:00:03,650) (label "yealoop")
+[001]         0          SHOWFRAME 75 (00:00:03,700)
+[01a]         7          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 76-77 (00:00:03,750-00:00:03,800)
+[00c]       253          DOACTION
+[001]         0          SHOWFRAME 78-80 (00:00:03,850-00:00:03,950)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]        11          PLACEOBJECT2 places id 0067 at depth 0003
+[001]         0          SHOWFRAME 81-85 (00:00:03,1000-00:00:04,200)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01a]        11          PLACEOBJECT2 places id 0068 at depth 0003
+[001]         0          SHOWFRAME 86-97 (00:00:04,250-00:00:04,800)
+[00c]        12          DOACTION
+[001]         0          SHOWFRAME 98 (00:00:04,850)
+[000]         0          END
+[038]        15 EXPORTASSETS
+                exports 0069 as "greendudie"
+[02d]         4 SOUNDSTREAMHEAD2
+[00c]       198 DOACTION
+[002]        32 DEFINESHAPE defines id 0070
+[027]         4 DEFINESPRITE defines id 0071
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        11          PLACEOBJECT2 places id 0070 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[01a]        14 PLACEOBJECT2 places id 0071 at depth 0001 (clip to 0168)
+[00e]      1153 DEFINESOUND defines id 0072 (MP3 11Khz 16Bit mono)
+[00e]      4169 DEFINESOUND defines id 0073 (MP3 11Khz 16Bit mono)
+[00e]       841 DEFINESOUND defines id 0074 (MP3 11Khz 16Bit mono)
+[00e]      2297 DEFINESOUND defines id 0075 (MP3 11Khz 16Bit mono)
+[00e]      1257 DEFINESOUND defines id 0076 (MP3 11Khz 16Bit mono)
+[00e]      1465 DEFINESOUND defines id 0077 (MP3 11Khz 16Bit mono)
+[00e]      1673 DEFINESOUND defines id 0078 (MP3 11Khz 16Bit mono)
+[00e]      2089 DEFINESOUND defines id 0079 (MP3 11Khz 16Bit mono)
+[00e]      5729 DEFINESOUND defines id 0080 (MP3 11Khz 16Bit mono)
+[00e]       737 DEFINESOUND defines id 0081 (MP3 11Khz 16Bit mono)
+[00e]      2921 DEFINESOUND defines id 0082 (MP3 11Khz 16Bit mono)
+[00e]      4481 DEFINESOUND defines id 0083 (MP3 11Khz 16Bit mono)
+[00e]      5729 DEFINESOUND defines id 0084 (MP3 11Khz 16Bit mono)
+[027]         4 DEFINESPRITE defines id 0085
+[02d]         4          SOUNDSTREAMHEAD2
+[00c]         2          DOACTION
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[02b]         5          FRAMELABEL "step"
+[00f]         3          STARTSOUND starts sound with id 0072
+[001]         0          SHOWFRAME 2 (00:00:00,050) (label "step")
+[001]         0          SHOWFRAME 3-8 (00:00:00,100-00:00:00,350)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 9 (00:00:00,400)
+[02b]        12          FRAMELABEL "goodbadugly"
+[00f]         3          STARTSOUND starts sound with id 0073
+[001]         0          SHOWFRAME 10 (00:00:00,450) (label "goodbadugly")
+[001]         0          SHOWFRAME 11-52 (00:00:00,500-00:00:02,550)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 53 (00:00:02,600)
+[02b]         6          FRAMELABEL "throw"
+[00f]         3          STARTSOUND starts sound with id 0074
+[001]         0          SHOWFRAME 54 (00:00:02,650) (label "throw")
+[001]         0          SHOWFRAME 55-58 (00:00:02,700-00:00:02,850)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 59 (00:00:02,900)
+[02b]        10          FRAMELABEL "longthrow"
+[00f]         3          STARTSOUND starts sound with id 0075
+[001]         0          SHOWFRAME 60 (00:00:02,950) (label "longthrow")
+[001]         0          SHOWFRAME 61-80 (00:00:02,1000-00:00:03,950)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 81 (00:00:03,1000)
+[02b]         5          FRAMELABEL "hit1"
+[00f]         3          STARTSOUND starts sound with id 0076
+[001]         0          SHOWFRAME 82 (00:00:04,050) (label "hit1")
+[001]         0          SHOWFRAME 83-91 (00:00:04,100-00:00:04,500)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 92 (00:00:04,550)
+[02b]         6          FRAMELABEL "kids1"
+[00f]         3          STARTSOUND starts sound with id 0077
+[001]         0          SHOWFRAME 93 (00:00:04,600) (label "kids1")
+[001]         0          SHOWFRAME 94-103 (00:00:04,650-00:00:05,100)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 104 (00:00:05,150)
+[02b]         6          FRAMELABEL "kids2"
+[00f]         3          STARTSOUND starts sound with id 0078
+[001]         0          SHOWFRAME 105 (00:00:05,200) (label "kids2")
+[001]         0          SHOWFRAME 106-118 (00:00:05,250-00:00:05,850)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 119 (00:00:05,900)
+[02b]         6          FRAMELABEL "kids3"
+[00f]         3          STARTSOUND starts sound with id 0079
+[001]         0          SHOWFRAME 120 (00:00:05,950) (label "kids3")
+[001]         0          SHOWFRAME 121-139 (00:00:05,1000-00:00:06,900)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 140 (00:00:06,950)
+[02b]         6          FRAMELABEL "laugh"
+[00f]         3          STARTSOUND starts sound with id 0080
+[001]         0          SHOWFRAME 141 (00:00:06,1000) (label "laugh")
+[001]         0          SHOWFRAME 142-194 (00:00:07,050-00:00:09,650)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 195 (00:00:09,700)
+[02b]         6          FRAMELABEL "splat"
+[00f]         3          STARTSOUND starts sound with id 0081
+[001]         0          SHOWFRAME 196 (00:00:09,750) (label "splat")
+[001]         0          SHOWFRAME 197-202 (00:00:09,800-00:00:10,050)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 203 (00:00:10,100)
+[02b]         6          FRAMELABEL "birds"
+[00f]         3          STARTSOUND starts sound with id 0082
+[001]         0          SHOWFRAME 204 (00:00:10,150) (label "birds")
+[001]         0          SHOWFRAME 205-232 (00:00:10,200-00:00:11,550)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 233 (00:00:11,600)
+[02b]         9          FRAMELABEL "halaluja"
+[00f]         3          STARTSOUND starts sound with id 0083
+[001]         0          SHOWFRAME 234 (00:00:11,650) (label "halaluja")
+[001]         0          SHOWFRAME 235-275 (00:00:11,700-00:00:13,700)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 276 (00:00:13,750)
+[02b]         7          FRAMELABEL "laugh2"
+[00f]         3          STARTSOUND starts sound with id 0084
+[001]         0          SHOWFRAME 277 (00:00:13,800) (label "laugh2")
+[001]         0          SHOWFRAME 278-354 (00:00:13,850-00:00:17,650)
+[00c]         6          DOACTION
+[001]         0          SHOWFRAME 355 (00:00:17,700)
+[000]         0          END
+[01a]        16 PLACEOBJECT2 places id 0085 at depth 0003 name "sounds"
+[027]         4 DEFINESPRITE defines id 0086
+[02d]         4          SOUNDSTREAMHEAD2
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[01a]        15 PLACEOBJECT2 places id 0086 at depth 0005 name "floop"
+[027]         4 DEFINESPRITE defines id 0087
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0070 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[04b]      1785 DEFINEFONT3 defines id 0088
+[049]       163 DEFINEFONTALIGNZONES for font 0088, thin,  16 glyphs
+[058]       185 DEFINEFONTNAME adds information to id 0088 "Helvetica Neue LT Std 35 Thin"
+                Copyright © 1988, 1990, 1993, 2002 Adobe Systems Incorporated.  All Rights Reserved. © 1981, 2002 Heidelberger Druckmaschinen AG. All rights reserved.
+[00b]        55 DEFINETEXT defines id 0089
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[027]         4 DEFINESPRITE defines id 0090
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         8          PLACEOBJECT2 places id 0089 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[04b]     10824 DEFINEFONT3 defines id 0091
+[049]      1143 DEFINEFONTALIGNZONES for font 0091, thin,  114 glyphs
+[058]       186 DEFINEFONTNAME adds information to id 0091 "Helvetica Neue LT Std 45 Light"
+                Copyright © 1988, 1990, 1993, 2002 Adobe Systems Incorporated.  All Rights Reserved. © 1981, 2002 Heidelberger Druckmaschinen AG. All rights reserved.
+[025]       166 DEFINEEDITTEXT defines id 0092 variable "" (html)(readonly)
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[027]         4 DEFINESPRITE defines id 0093
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        15          PLACEOBJECT2 places id 0092 at depth 0001 name "levelx"
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[00b]        52 DEFINETEXT defines id 0094
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[027]         4 DEFINESPRITE defines id 0095
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         8          PLACEOBJECT2 places id 0094 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[04b]   6411975 DEFINEFONT3 defines id 0096
+[049]    622803 DEFINEFONTALIGNZONES for font 0096, thin,  62280 glyphs
+[058]       119 DEFINEFONTNAME adds information to id 0096 "Helvetica Neue LT Std 55 Roman"
+                Copyright © 1988, 1990, 1993, 2002 Adobe Systems Incorporated.  All Rights Reserved.
+[025]       163 DEFINEEDITTEXT defines id 0097 variable "" (html)(readonly)
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[00b]        40 DEFINETEXT defines id 0098
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[00b]        40 DEFINETEXT defines id 0099
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[00b]        40 DEFINETEXT defines id 0100
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[025]       162 DEFINEEDITTEXT defines id 0101 variable "" (html)(readonly)
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[022]        56 DEFINEBUTTON2 defines id 0102
+[00b]        46 DEFINETEXT defines id 0103
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[00b]        46 DEFINETEXT defines id 0104
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[00b]        46 DEFINETEXT defines id 0105
+[04a]        12 CSMTEXTSETTINGS (flashtype,subpixel grid,s=0.00,t=0.00)
+[022]        56 DEFINEBUTTON2 defines id 0106
+[027]         4 DEFINESPRITE defines id 0107
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]        19          PLACEOBJECT2 places id 0097 at depth 0001 name "scorebox"
+[01a]        23          PLACEOBJECT2 places id 0102 at depth 0002 name "creditsblock"
+[01a]        20          PLACEOBJECT2 places id 0106 at depth 0005 name "playagain"
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[016]      9684 DEFINESHAPE2 defines id 0108
+[027]         4 DEFINESPRITE defines id 0109
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0108 at depth 0154
+[001]         0          SHOWFRAME 1-30 (00:00:00,000-00:00:01,450)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0110
+[02d]         4          SOUNDSTREAMHEAD2
+[00c]        28          DOACTION
+[01a]        26          PLACEOBJECT2 places id 0087 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[00c]        28          DOACTION
+[02b]        17          FRAMELABEL "seasonsgreetings"
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]        31          PLACEOBJECT2 places id 0090 at depth 0003 name "seasonsgreetings"
+[001]         0          SHOWFRAME 2 (00:00:00,050) (label "seasonsgreetings")
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 3 (00:00:00,100)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 4 (00:00:00,150)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 5 (00:00:00,200)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 6 (00:00:00,250)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 7 (00:00:00,300)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 8 (00:00:00,350)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 9 (00:00:00,400)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 10 (00:00:00,450)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 11 (00:00:00,500)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 12 (00:00:00,550)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 13 (00:00:00,600)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 14 (00:00:00,650)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 15 (00:00:00,700)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 16 (00:00:00,750)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 17 (00:00:00,800)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 18 (00:00:00,850)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         4          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 19 (00:00:00,900)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 20 (00:00:00,950)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 21 (00:00:00,1000)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 22 (00:00:01,050)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 23 (00:00:01,100)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 24 (00:00:01,150)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 25 (00:00:01,200)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 26 (00:00:01,250)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 27 (00:00:01,300)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 28 (00:00:01,350)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 29 (00:00:01,400)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 30 (00:00:01,450)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 31 (00:00:01,500)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 32 (00:00:01,550)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 33 (00:00:01,600)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 34 (00:00:01,650)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 35 (00:00:01,700)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 36 (00:00:01,750)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[001]         0          SHOWFRAME 37-59 (00:00:01,800-00:00:02,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 60 (00:00:02,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 61 (00:00:02,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 62 (00:00:03,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 63 (00:00:03,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 64 (00:00:03,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 65 (00:00:03,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 66 (00:00:03,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 67 (00:00:03,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 68 (00:00:03,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 69 (00:00:03,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 70 (00:00:03,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 71 (00:00:03,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 72 (00:00:03,550)
+[00c]         6          DOACTION
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 73 (00:00:03,600)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]       231          DOACTION
+[02b]         7          FRAMELABEL "levelx"
+[01a]        27          PLACEOBJECT2 places id 0093 at depth 0003 name "levelfade"
+[001]         0          SHOWFRAME 74 (00:00:03,650) (label "levelx")
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 75 (00:00:03,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 76 (00:00:03,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 77 (00:00:03,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 78 (00:00:03,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 79 (00:00:03,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 80 (00:00:03,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 81 (00:00:03,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 82 (00:00:04,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 83 (00:00:04,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 84 (00:00:04,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 85 (00:00:04,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 86 (00:00:04,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 87 (00:00:04,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 88 (00:00:04,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 89 (00:00:04,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 90 (00:00:04,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 91 (00:00:04,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 92 (00:00:04,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 93 (00:00:04,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 94 (00:00:04,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 95 (00:00:04,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 96 (00:00:04,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 97 (00:00:04,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 98 (00:00:04,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 99 (00:00:04,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 100 (00:00:04,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 101 (00:00:04,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 102 (00:00:05,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 103 (00:00:05,100)
+[01a]         4          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 104-144 (00:00:05,150-00:00:07,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 145 (00:00:07,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 146 (00:00:07,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 147 (00:00:07,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 148 (00:00:07,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 149 (00:00:07,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 150 (00:00:07,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 151 (00:00:07,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 152 (00:00:07,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 153 (00:00:07,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 154 (00:00:07,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 155 (00:00:07,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 156 (00:00:07,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 157 (00:00:07,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 158 (00:00:07,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 159 (00:00:07,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 160 (00:00:07,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 161 (00:00:07,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 162 (00:00:08,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 163 (00:00:08,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 164 (00:00:08,150)
+[00c]         6          DOACTION
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 165 (00:00:08,200)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[00c]        28          DOACTION
+[02b]        13          FRAMELABEL "gameoverlose"
+[01a]        30          PLACEOBJECT2 places id 0095 at depth 0003 name "happyholidays"
+[001]         0          SHOWFRAME 166 (00:00:08,250) (label "gameoverlose")
+[01a]        23          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 167 (00:00:08,300)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 168 (00:00:08,350)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 169 (00:00:08,400)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 170 (00:00:08,450)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 171 (00:00:08,500)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 172 (00:00:08,550)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 173 (00:00:08,600)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 174 (00:00:08,650)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 175 (00:00:08,700)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 176 (00:00:08,750)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 177 (00:00:08,800)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 178 (00:00:08,850)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 179 (00:00:08,900)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 180 (00:00:08,950)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 181 (00:00:08,1000)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 182 (00:00:09,050)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 183 (00:00:09,100)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 184 (00:00:09,150)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 185 (00:00:09,200)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 186 (00:00:09,250)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 187 (00:00:09,300)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 188 (00:00:09,350)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 189 (00:00:09,400)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 190 (00:00:09,450)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 191 (00:00:09,500)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 192 (00:00:09,550)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 193 (00:00:09,600)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 194 (00:00:09,650)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 195 (00:00:09,700)
+[01a]        13          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 196 (00:00:09,750)
+[01a]        23          PLACEOBJECT2 moves object at depth 0001
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 197 (00:00:09,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 198 (00:00:09,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 199 (00:00:09,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 200 (00:00:09,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 201 (00:00:09,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 202 (00:00:10,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 203 (00:00:10,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 204 (00:00:10,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 205 (00:00:10,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 206 (00:00:10,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 207 (00:00:10,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 208 (00:00:10,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 209 (00:00:10,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 210 (00:00:10,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 211 (00:00:10,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 212 (00:00:10,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 213 (00:00:10,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 214 (00:00:10,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 215 (00:00:10,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 216 (00:00:10,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 217 (00:00:10,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 218 (00:00:10,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 219 (00:00:10,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 220 (00:00:10,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 221 (00:00:10,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 222 (00:00:11,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 223 (00:00:11,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 224 (00:00:11,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 225 (00:00:11,200)
+[01a]         4          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 226-252 (00:00:11,250-00:00:12,550)
+[00c]       383          DOACTION
+[01a]        26          PLACEOBJECT2 places id 0107 at depth 0158 name "fromyour"
+[001]         0          SHOWFRAME 253 (00:00:12,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 254 (00:00:12,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 255 (00:00:12,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 256 (00:00:12,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 257 (00:00:12,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 258 (00:00:12,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 259 (00:00:12,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 260 (00:00:12,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 261 (00:00:12,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 262 (00:00:13,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 263 (00:00:13,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 264 (00:00:13,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 265 (00:00:13,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 266 (00:00:13,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 267 (00:00:13,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 268 (00:00:13,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 269 (00:00:13,400)
+[00c]         2          DOACTION
+[01a]         4          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 270 (00:00:13,450)
+[00c]        28          DOACTION
+[02b]        12          FRAMELABEL "gameoverwin"
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 271 (00:00:13,500) (label "gameoverwin")
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 272 (00:00:13,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 273 (00:00:13,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 274 (00:00:13,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 275 (00:00:13,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 276 (00:00:13,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 277 (00:00:13,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 278 (00:00:13,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 279 (00:00:13,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 280 (00:00:13,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 281 (00:00:13,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 282 (00:00:14,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 283 (00:00:14,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 284 (00:00:14,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 285 (00:00:14,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 286 (00:00:14,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 287 (00:00:14,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 288 (00:00:14,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 289 (00:00:14,400)
+[00c]        57          DOACTION
+[02b]         9          FRAMELABEL "halaluja"
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 290 (00:00:14,450) (label "halaluja")
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 291 (00:00:14,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 292 (00:00:14,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 293 (00:00:14,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 294 (00:00:14,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 295 (00:00:14,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 296 (00:00:14,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 297 (00:00:14,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 298 (00:00:14,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 299 (00:00:14,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 300 (00:00:14,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 301 (00:00:14,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 302 (00:00:15,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 303 (00:00:15,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 304 (00:00:15,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 305 (00:00:15,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 306 (00:00:15,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 307 (00:00:15,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 308 (00:00:15,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 309 (00:00:15,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 310 (00:00:15,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 311 (00:00:15,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 312 (00:00:15,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 313 (00:00:15,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 314 (00:00:15,650)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 315 (00:00:15,700)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 316 (00:00:15,750)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 317 (00:00:15,800)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 318 (00:00:15,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 319 (00:00:15,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 320 (00:00:15,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 321 (00:00:15,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 322 (00:00:16,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 323 (00:00:16,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 324 (00:00:16,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 325 (00:00:16,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 326 (00:00:16,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 327 (00:00:16,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 328 (00:00:16,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 329 (00:00:16,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 330 (00:00:16,450)
+[01a]         4          PLACEOBJECT2 moves object at depth 0003
+[001]         0          SHOWFRAME 331-357 (00:00:16,500-00:00:17,800)
+[00c]       383          DOACTION
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 358 (00:00:17,850)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 359 (00:00:17,900)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 360 (00:00:17,950)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 361 (00:00:17,1000)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 362 (00:00:18,050)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 363 (00:00:18,100)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 364 (00:00:18,150)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 365 (00:00:18,200)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 366 (00:00:18,250)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 367 (00:00:18,300)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 368 (00:00:18,350)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 369 (00:00:18,400)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 370 (00:00:18,450)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 371 (00:00:18,500)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 372 (00:00:18,550)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 373 (00:00:18,600)
+[01a]         9          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 374 (00:00:18,650)
+[00c]         2          DOACTION
+[01a]         4          PLACEOBJECT2 moves object at depth 0158
+[001]         0          SHOWFRAME 375 (00:00:18,700)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[02b]         8          FRAMELABEL "credits"
+[01a]        11          PLACEOBJECT2 places id 0109 at depth 0003
+[001]         0          SHOWFRAME 376 (00:00:18,750) (label "credits")
+[001]         0          SHOWFRAME 377-419 (00:00:18,800-00:00:20,900)
+[00c]         2          DOACTION
+[001]         0          SHOWFRAME 420 (00:00:20,950)
+[01c]         2          REMOVEOBJECT2 removes object from depth 0003
+[01c]         2          REMOVEOBJECT2 removes object from depth 0158
+[02b]         6          FRAMELABEL "error"
+[01a]        11          PLACEOBJECT2 places id 0060 at depth 0003
+[001]         0          SHOWFRAME 421 (00:00:20,1000) (label "error")
+[00c]        14          DOACTION
+[001]         0          SHOWFRAME 422 (00:00:21,050)
+[000]         0          END
+[01a]        22 PLACEOBJECT2 places id 0110 at depth 0009 name "titles"
+[027]         4 DEFINESPRITE defines id 0115
+[000]         0          END
+[038]        49 EXPORTASSETS
+                exports 0115 as "__Packages.com.xxx.boom.AGame"
+[03b]       800 DOINITACTION adds information to id 0115
+[027]         4 DEFINESPRITE defines id 0116
+[000]         0          END
+[038]        41 EXPORTASSETS
+                exports 0116 as "__Packages.mx.events.EventDispatcher"
+[03b]      1686 DOINITACTION adds information to id 0116
+[027]         4 DEFINESPRITE defines id 0117
+[000]         0          END
+[038]        61 EXPORTASSETS
+                exports 0117 as "__Packages.com.xxx.boom.Xxx1Rewrite"
+[03b]     12068 DOINITACTION adds information to id 0117
+[027]         4 DEFINESPRITE defines id 0118
+[000]         0          END
+[038]        54 EXPORTASSETS
+                exports 0118 as "__Packages.com.xxx.boom.ASnowDudie"
+[03b]      1275 DOINITACTION adds information to id 0118
+[027]         4 DEFINESPRITE defines id 0119
+[000]         0          END
+[038]        56 EXPORTASSETS
+                exports 0119 as "__Packages.com.xxx.boom.Bob"
+[03b]      3870 DOINITACTION adds information to id 0119
+[027]         4 DEFINESPRITE defines id 0120
+[000]         0          END
+[038]        58 EXPORTASSETS
+                exports 0120 as "__Packages.com.xxx.boom.Buzz"
+[03b]      3460 DOINITACTION adds information to id 0120
+[027]         4 DEFINESPRITE defines id 0121
+[000]         0          END
+[038]        52 EXPORTASSETS
+                exports 0121 as "__Packages.com.xxx.boom.SnowBall"
+[03b]      2363 DOINITACTION adds information to id 0121
+[001]         0 SHOWFRAME 1 (00:00:00,000)
+[00c]       516 DOACTION
+[001]         0 SHOWFRAME 2-4 (00:00:00,050-00:00:00,150)
+[00c]       822 DOACTION
+[006]     86399 DEFINEBITSJPEG defines id 0111
+[002]        42 DEFINESHAPE defines id 0112
+[027]         4 DEFINESPRITE defines id 0113
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0112 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[027]         4 DEFINESPRITE defines id 0114
+[02d]         4          SOUNDSTREAMHEAD2
+[01a]         6          PLACEOBJECT2 places id 0113 at depth 0001
+[001]         0          SHOWFRAME 1 (00:00:00,000)
+[000]         0          END
+[01a]        15 PLACEOBJECT2 places id 0114 at depth 0007 name "gamemc"
+[001]         0 SHOWFRAME 5 (00:00:00,200)
+[000]         0 END

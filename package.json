@@ -1,0 +1,16 @@
+{
+  "name": "snowcraft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "type": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "test": "node --test \"game/**/*.test.ts\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"game/**/*.ts\" --test-coverage-exclude=\"game/**/*.test.ts\" \"game/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
