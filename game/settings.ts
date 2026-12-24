@@ -5,8 +5,8 @@
  * - level: level to start from, 1 - 9
  * - roundEndPauseMs: silence between the end of the sound of the last figure taken out and the next level or the
  *   final win. The length of that sound itself is always waited for, 0 means no extra pause
- * - extraSpace: width of the empty space around the field when it is turned on (mount() option, checkbox of the demo
- *   page), in pixels of the field, which is 592 x 320
+ * - extraSpace: default width of the empty space around the field on the demo page, until it is changed with the
+ *   slider. In pixels of the field, which is 592 x 320
  * - password: asked for by the demo page before the game is shown, "" means no password. Everybody who knows the
  *   url of settings.json can read it
  *

@@ -63,13 +63,18 @@
         <label>
           <input type="checkbox" id="extra-space" data-testid="game-extra-space" disabled /> Extra space around the arena
         </label>
+        <label class="space-width">
+          Space
+          <input type="range" id="space-width" data-testid="game-space-width" min="0" step="5" disabled />
+          <output id="space-width-value" for="space-width"></output>
+        </label>
         <label><input type="checkbox" id="mute" data-testid="game-mute" disabled /> Mute</label>
       </div>
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
       import { unlock } from "./demo/gate.js";
-      import { params } from "./demo/params.js";
+      import { createParams, maxSpace } from "./demo/params.js";
       import { makeResizable } from "./demo/resize.js";
       import { STAGE } from "./content/tuning.js";
       import { mount } from "./game.js";
@@ -95,6 +100,7 @@
       const restart = byId("restart");
       const freeMove = byId("free-move");
       const extraSpace = byId("extra-space");
+      const spaceWidth = byId("space-width");
       makeResizable({ handle: byId("resize"), box: byId("game"), target: document.querySelector("main") });
 
       const speeds = [...byId("speeds").querySelectorAll("button")];
@@ -102,14 +108,23 @@
       try {
         const settings = await loadSettings();
         // the canvas gets bigger by the space around, the field keeps its size
-        const extendCanvas = (isExtended) => {
-          const extend = isExtended ? (STAGE.width + settings.extraSpace * 2) / STAGE.width : 1;
+        const extendCanvas = (space) => {
+          const extend = (STAGE.width + space * 2) / STAGE.width;
           document.querySelector("main").style.setProperty("--game-extend", extend);
         };
-        extendCanvas(params.getParams().extraSpace);
+
+        const params = createParams(settings);
+        const getSpace = () => {
+          const { extraSpace: isExtended, spaceWidth: width } = params.getParams();
+          return isExtended ? width : 0;
+        };
+        extendCanvas(getSpace());
+        spaceWidth.max = maxSpace(settings);
 
         const game = await mount(byId("game"), {
-          ...params.getParams(),
+          freeMove: params.getParams().freeMove,
+          muted: params.getParams().muted,
+          extraSpace: getSpace(),
           onProgress: (done) => {
             status.textContent = `Loading ${Math.round(done * 100)}%`;
           },
@@ -137,12 +152,15 @@
 
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
-          const { freeMove: isFree, extraSpace: isExtended, muted } = params.getParams();
+          const { freeMove: isFree, extraSpace: isExtended, spaceWidth: width, muted } = params.getParams();
           freeMove.checked = isFree;
           game.setFreeMove(isFree);
           extraSpace.checked = isExtended;
-          extendCanvas(isExtended);
-          game.setExtraSpace(isExtended);
+          spaceWidth.value = width;
+          spaceWidth.disabled = !isExtended;
+          byId("space-width-value").textContent = width;
+          extendCanvas(getSpace());
+          game.setExtraSpace(getSpace());
           mute.checked = muted;
           game.setMuted(muted);
         };
@@ -150,6 +168,7 @@
         applyParams();
         freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
         extraSpace.addEventListener("change", () => params.setParam("extraSpace", extraSpace.checked));
+        spaceWidth.addEventListener("input", () => params.setParam("spaceWidth", spaceWidth.valueAsNumber));
         mute.addEventListener("change", () => params.setParam("muted", mute.checked));
 
         for (const button of speeds) {

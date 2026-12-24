@@ -30,8 +30,8 @@ export type MountOptions = {
   muted?: boolean;
   /** figures of the player can go everywhere, not only to their side of the diagonal */
   freeMove?: boolean;
-  /** empty space around the field, to have where to move the pointer. Its size: settings.json */
-  extraSpace?: boolean;
+  /** width of the empty space around the field, to have where to move the pointer. In pixels of the field, 0 = none */
+  extraSpace?: number;
   /** loading, from 0 to 1 */
   onProgress?: (done: number) => void;
   /** everything what happens in the game: throws, hits, levels, the end */
@@ -48,7 +48,7 @@ export type Game = {
   setMuted: (muted: boolean) => void;
   /** can be changed during the game */
   setFreeMove: (freeMove: boolean) => void;
-  setExtraSpace: (extraSpace: boolean) => void;
+  setExtraSpace: (extraSpace: number) => void;
 };
 
 function createCanvas(parent: HTMLElement): HTMLCanvasElement {
@@ -77,7 +77,7 @@ function pinSize(canvas: HTMLCanvasElement): void {
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
   const settings = await loadSettings();
   const { seed = Math.floor(Math.random() * 2 ** 32), level = settings.level, speed = 1 } = options;
-  const { muted = false, freeMove = false, extraSpace = false, onProgress, onEvent } = options;
+  const { muted = false, freeMove = false, extraSpace = 0, onProgress, onEvent } = options;
   const state = createState(seed, level, settings.roundEndPauseMs);
   state.freeMove = freeMove;
 
@@ -109,8 +109,8 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
   canvas.style.touchAction = "none";
 
   let margin = 0;
-  const setMargin = (isOn: boolean): void => {
-    margin = isOn ? settings.extraSpace : 0;
+  const setMargin = (value: number): void => {
+    margin = Math.max(0, value);
     // size of a given canvas belongs to the page, there the field gets smaller instead
     if (!isGivenCanvas) {
       canvas.style.aspectRatio = `${STAGE.width + margin * 2} / ${STAGE.height + margin * 2}`;

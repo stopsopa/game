@@ -21,12 +21,7 @@ body {
 
 main {
   box-sizing: border-box;
-  /* --game-width: width of the field, changed by dragging the corner (resize.ts).
-     --game-extend: how many times wider the canvas is, because of the space around the field.
-     32px is the padding */
-  width: calc(var(--game-width, 1152px) * var(--game-extend, 1) + 32px);
-  max-width: 100%;
-  margin: 0 auto;
+  width: 100%;
   padding: 16px;
   /* a finger held on the game or next to it must not select the page, Safari needs the prefix */
   -webkit-user-select: none;
@@ -38,8 +33,25 @@ main {
     outline: 1px solid #dadce0;
   }
 
+  /* --game-width: width of the field, changed by dragging the corner (resize.ts).
+     --game-extend: how many times wider the canvas is, because of the space around the field */
   #game {
     position: relative;
+    width: calc(var(--game-width, 1152px) * var(--game-extend, 1));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* as wide as the field, not as the canvas: the slider of the space must not move away while it is dragged */
+  #status,
+  .controls,
+  .toggles,
+  .help {
+    box-sizing: border-box;
+    width: var(--game-width, 1152px);
+    min-width: min(100%, 320px);
+    max-width: 100%;
+    margin-inline: auto;
   }
 
   /* just outside of the corner, not to take presses from the game */
@@ -74,12 +86,35 @@ main {
   .toggles {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px 24px;
     margin-top: 16px;
     font-size: 14px;
 
     label {
       cursor: pointer;
+    }
+  }
+
+  .space-width {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+
+    input {
+      width: 140px;
+      accent-color: #1a73e8;
+    }
+
+    /* the same place for every number of digits */
+    output {
+      min-width: 3ch;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:has(input:disabled) {
+      opacity: 0.5;
+      cursor: default;
     }
   }
 
