@@ -34,6 +34,7 @@
             x10
           </button>
         </div>
+        <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
       </div>
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
@@ -45,6 +46,7 @@
       const status = byId("status");
       const pause = byId("pause");
       const mute = byId("mute");
+      const restart = byId("restart");
       makeResizable({ handle: byId("resize"), box: byId("game"), target: document.querySelector("main") });
 
       const speeds = [...byId("speeds").querySelectorAll("button")];
@@ -58,13 +60,21 @@
         status.textContent = "";
 
         let paused = false;
-        pause.addEventListener("click", () => {
-          paused = !paused;
+        const setPaused = (value) => {
+          paused = value;
           pause.textContent = paused ? "Resume" : "Pause";
           if (paused) {
             game.pause();
           } else {
             game.resume();
+          }
+        };
+        pause.addEventListener("click", () => setPaused(!paused));
+
+        restart.addEventListener("click", () => {
+          game.restart();
+          if (paused) {
+            setPaused(false);
           }
         });
 
@@ -85,7 +95,7 @@
           });
         }
 
-        for (const button of [pause, mute, ...speeds]) {
+        for (const button of [pause, mute, restart, ...speeds]) {
           button.disabled = false;
         }
       } catch (error) {

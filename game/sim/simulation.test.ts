@@ -131,6 +131,18 @@ describe("simulation", () => {
     assert.deepStrictEqual([state.level, state.over], [2, null]);
   });
 
+  it("restart in the middle of a game leaves nothing from the old one", () => {
+    const state = createState(1, 5);
+    while (state.balls.length === 0) {
+      step(state);
+    }
+    state.restart = 1;
+    step(state);
+    assert.deepStrictEqual([state.level, state.score, state.restart], [1, 0, null]);
+    assert.deepStrictEqual(state.balls, []);
+    assert.strictEqual(state.figures.length, 6);
+  });
+
   it("random clicking breaks nothing", () => {
     for (let seed = 1; seed <= 5; seed++) {
       const state = createState(seed, 5);

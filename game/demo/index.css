@@ -48,6 +48,10 @@ main {
     margin-top: 16px;
   }
 
+  #restart {
+    margin-left: auto;
+  }
+
   #status:empty {
     display: none;
   }

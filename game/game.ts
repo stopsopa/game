@@ -36,6 +36,8 @@ export type Game = {
   destroy: () => void;
   pause: () => void;
   resume: () => void;
+  /** new game from the level given in options, also in the middle of the current one */
+  restart: () => void;
   setSpeed: (speed: number) => void;
   setMuted: (muted: boolean) => void;
 };
@@ -64,7 +66,7 @@ function pinSize(canvas: HTMLCanvasElement): void {
 }
 
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
-  const { seed = Math.floor(Math.random() * 2 ** 32), level, speed = 1, muted = false, onProgress, onEvent } = options;
+  const { seed = Math.floor(Math.random() * 2 ** 32), level = 1, speed = 1, muted = false, onProgress, onEvent } = options;
   const state = createState(seed, level);
 
   const isGivenCanvas = target instanceof HTMLCanvasElement;
@@ -143,6 +145,9 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
       input.take();
       audio.unlock();
       loop.start();
+    },
+    restart() {
+      state.restart = level;
     },
     setSpeed: loop.setSpeed,
     setMuted: audio.setMuted,

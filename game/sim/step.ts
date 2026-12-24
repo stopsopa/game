@@ -78,6 +78,7 @@ function startGame(context: Context, level: number): void {
   state.startTick = state.tick;
   state.score = 0;
   state.over = null;
+  state.balls = [];
   show(context, state.titles, TITLES_CLIP, "hidden", false);
   startLevel(context, level);
 }
