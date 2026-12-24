@@ -23,12 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # one job: a separate one for deploy would wait for a second machine
-  release:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -46,5 +42,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  # has to be a separate job: in the same one deploy starts right after the upload, when GitHub
+  # does not list the artifact yet ("No artifacts named github-pages were found")
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
