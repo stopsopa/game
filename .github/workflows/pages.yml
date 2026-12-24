@@ -1,6 +1,6 @@
 # Fast release of the game to GitHub Pages: https://stopsopa.github.io/game/
 #
-# Push to one of the branches below (or a manual run) -> build -> deploy, the last push wins.
+# Push to main (or a manual run) -> build -> deploy, the last push wins.
 # No typecheck and no tests on purpose, to have it online quickly: run "xx type" and "xx test" before a push.
 #
 # Needs once: repository Settings -> Pages -> Source: "GitHub Actions". Without it deploy fails with 404.
@@ -9,7 +9,7 @@ name: pages
 
 on:
   push:
-    branches: [main, worked]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ permissions:
   pages: write
   id-token: write
 
-# both branches release to the same page: one at a time, a started deploy is never interrupted
+# one release at a time, a started deploy is never interrupted
 concurrency:
   group: pages
   cancel-in-progress: false
