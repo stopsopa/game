@@ -1,51 +1,50 @@
-# Checks every push and pull request, deploys game/ to GitHub Pages from main.
-# Needs once: repository Settings -> Pages -> Source: "GitHub Actions".
+# Fast release of the game to GitHub Pages: https://stopsopa.github.io/game/
+#
+# Push to one of the branches below (or a manual run) -> build -> deploy, the last push wins.
+# No typecheck and no tests on purpose, to have it online quickly: run "xx type" and "xx test" before a push.
+#
+# Needs once: repository Settings -> Pages -> Source: "GitHub Actions". Without it deploy fails with 404.
+# Everything in game/ except TypeScript becomes public, settings.json with the password included.
 name: pages
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [main, worked]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
+# both branches release to the same page: one at a time, a started deploy is never interrupted
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build:
+  # one job: a separate one for deploy would wait for a second machine
+  release:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run type
-      - run: pnpm run test
-      - run: pnpm run build
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
-        with:
-          path: game
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # --noCheck: only strips types, errors in types don't stop the release
+      - run: pnpm exec tsc -p tsconfig.build.json --noCheck
+      # sources and tests are not needed by the browser
+      - run: rsync -a --exclude='*.ts' game/ _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
