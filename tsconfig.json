@@ -17,6 +17,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["game/**/*.ts"],
+  "include": ["game/**/*.ts", "scripts/**/*.ts"],
   "exclude": ["node_modules", "__linked", "decompiled"]
 }

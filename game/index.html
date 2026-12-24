@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Demo page: shows how to mount the game and gives buttons for the methods it returns. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snowcraft</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./demo/gcp-css.css" />
+    <link rel="stylesheet" href="./demo/index.css" />
+  </head>
+  <body>
+    <main>
+      <div id="game" data-testid="game"></div>
+      <p id="status" role="status" data-testid="game-status">Loading 0%</p>
+      <div class="gcp-css controls">
+        <button type="button" class="secondary" id="pause" data-testid="game-pause" disabled>Pause</button>
+        <button type="button" class="secondary" id="mute" data-testid="game-mute" disabled>Mute</button>
+        <div class="button-group" id="speeds" role="group" aria-label="Speed">
+          <button type="button" data-speed="1" data-testid="game-speed-1" aria-pressed="true" disabled>x1</button>
+          <button type="button" data-speed="2" data-testid="game-speed-2" aria-pressed="false" class="secondary" disabled>
+            x2
+          </button>
+          <button
+            type="button"
+            data-speed="10"
+            data-testid="game-speed-10"
+            aria-pressed="false"
+            class="secondary"
+            disabled
+          >
+            x10
+          </button>
+        </div>
+      </div>
+      <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
+    </main>
+    <script type="module">
+      import { mount } from "./game.js";
+
+      const byId = (id) => document.getElementById(id);
+      const status = byId("status");
+      const pause = byId("pause");
+      const mute = byId("mute");
+      const speeds = [...byId("speeds").querySelectorAll("button")];
+
+      try {
+        const game = await mount(byId("game"), {
+          onProgress: (done) => {
+            status.textContent = `Loading ${Math.round(done * 100)}%`;
+          },
+        });
+        status.textContent = "";
+
+        let paused = false;
+        pause.addEventListener("click", () => {
+          paused = !paused;
+          pause.textContent = paused ? "Resume" : "Pause";
+          if (paused) {
+            game.pause();
+          } else {
+            game.resume();
+          }
+        });
+
+        let muted = false;
+        mute.addEventListener("click", () => {
+          muted = !muted;
+          mute.textContent = muted ? "Unmute" : "Mute";
+          game.setMuted(muted);
+        });
+
+        for (const button of speeds) {
+          button.addEventListener("click", () => {
+            game.setSpeed(Number(button.dataset.speed));
+            for (const other of speeds) {
+              other.classList.toggle("secondary", other !== button);
+              other.setAttribute("aria-pressed", String(other === button));
+            }
+          });
+        }
+
+        for (const button of [pause, mute, ...speeds]) {
+          button.disabled = false;
+        }
+      } catch (error) {
+        status.textContent = `The game can't start: ${error.message}`;
+        throw error;
+      }
+    </script>
+  </body>
+</html>

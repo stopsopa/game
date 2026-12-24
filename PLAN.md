@@ -26,6 +26,7 @@ resolution: 592x320, 20 fps, AS2, logic counted in frames, state partly kept in 
 | `xx build` | `game/**/*.ts` → `*.js` in place, esm |
 | `xx type` / `xx "type watch"` | typecheck once / in watch mode |
 | `xx test [file]` | `node --test`, tests written in TypeScript |
+| `xx atlas` | `decompiled/` → `game/assets/`, `game/content/atlas.ts` |
 | `xx coverage` | the same with `--experimental-test-coverage` |
 
 ## 3. Architecture of `game/`
@@ -89,9 +90,9 @@ Target: `sim/` close to 100% lines. DOM modules (`render`, `audio`, `input`, `ga
 
 1. ~~Setup: xx.ts, TypeScript, build, watch, server, test runner~~
 2. ~~Decompilation review, second dump, MAPs~~
-3. `sim/` with tests (rng, bounds, ball, collision, clip, figure, ai, step)
-4. Simulation tests in sped up time, coverage
-5. `loop`, `scale`, `input`, `render`, `audio`, `preload`, `game.ts`, `index.html`
-6. Atlas build script
-7. Content modules from `decompiled/`, golden runs
-8. GitHub Actions: checkout → node from `.nvmrc` → install → `type` → `test` → `build` → upload `game/` → deploy to GitHub Pages
+3. ~~`sim/` with tests (rng, bounds, ball, collision, clip, figure, ai, step)~~
+4. ~~Simulation tests in sped up time, coverage~~
+5. ~~`loop`, `scale`, `input`, `render`, `audio`, `preload`, `game.ts`, `index.html`~~
+6. ~~Atlas build script~~
+7. ~~Content modules from `decompiled/`, golden runs~~
+8. ~~GitHub Actions: checkout → node from `.nvmrc` → install → `type` → `test` → `build` → upload `game/` → deploy to GitHub Pages~~

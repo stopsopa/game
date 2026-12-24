@@ -90,6 +90,7 @@ cat <<EEE
     xx "type watch" - typecheck in watch mode
     xx test      - unit tests + simulations (node:test)
     xx coverage  - tests with code coverage
+    xx atlas     - rebuild game/assets from decompiled/
 
 EEE
 `,
@@ -99,7 +100,7 @@ EEE
       command: `
 set -e
 export NODE_OPTIONS=""
-PORT="\${PORT:-4286}"
+PORT="\${PORT:-4287}"
 
 ./node_modules/.bin/tsc -p tsconfig.build.json --watch --preserveWatchOutput &
 TSC_PID="\${!}"
@@ -177,6 +178,14 @@ export NODE_OPTIONS=""
 node --test --experimental-test-coverage --test-coverage-include="game/**/*.ts" --test-coverage-exclude="game/**/*.test.ts" "game/**/*.test.ts"
 `,
       description: `tests with code coverage of game/**/*.ts`,
+    },
+    [`atlas`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+node scripts/atlas.ts
+`,
+      description: `rebuild game/assets and game/content/atlas.ts from decompiled/  [scripts/atlas.ts]`,
     },
     ...setup,
   };

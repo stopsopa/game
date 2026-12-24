@@ -1,0 +1,36 @@
+/* Layout of the demo page (game/index.html). Look of the buttons: gcp-css.css. */
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #3c4043;
+  background: #ffffff;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 1184px;
+  margin: 0 auto;
+  padding: 16px;
+
+  canvas {
+    border-radius: 8px;
+    outline: 1px solid #dadce0;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  #status:empty {
+    display: none;
+  }
+
+  .help {
+    font-size: 14px;
+    color: #5f6368;
+  }
+}
