@@ -5,25 +5,30 @@
  * - level: level to start from, 1 - 9
  * - roundEndPauseMs: silence between the end of the sound of the last figure taken out and the next level or the
  *   final win. The length of that sound itself is always waited for, 0 means no extra pause
+ * - extraSpace: width of the empty space around the field when it is turned on (mount() option, checkbox of the demo
+ *   page), in pixels of the field, which is 592 x 320
  * - password: asked for by the demo page before the game is shown, "" means no password. Everybody who knows the
  *   url of settings.json can read it
  *
  * Numbers which decide how the game plays (speeds, hit points...) are in content/tuning.ts.
  */
-export type Settings = { level: number; roundEndPauseMs: number; password: string };
+export type Settings = { level: number; roundEndPauseMs: number; extraSpace: number; password: string };
 
 export function parseSettings(data: unknown): Settings {
-  const { level, roundEndPauseMs, password } = (data ?? {}) as Record<string, unknown>;
+  const { level, roundEndPauseMs, extraSpace, password } = (data ?? {}) as Record<string, unknown>;
   if (typeof level !== "number" || !Number.isInteger(level) || level < 1) {
     throw new Error("settings.json: level has to be an integer from 1");
   }
   if (typeof roundEndPauseMs !== "number" || !Number.isFinite(roundEndPauseMs) || roundEndPauseMs < 0) {
     throw new Error("settings.json: roundEndPauseMs has to be a number, 0 or more");
   }
+  if (typeof extraSpace !== "number" || !Number.isFinite(extraSpace) || extraSpace < 0) {
+    throw new Error("settings.json: extraSpace has to be a number, 0 or more");
+  }
   if (typeof password !== "string") {
     throw new Error("settings.json: password has to be a text, \"\" for no password");
   }
-  return { level, roundEndPauseMs, password };
+  return { level, roundEndPauseMs, extraSpace, password };
 }
 
 export async function loadSettings(): Promise<Settings> {

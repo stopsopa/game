@@ -1,5 +1,6 @@
 {
   "level": 1,
   "roundEndPauseMs": 1000,
+  "extraSpace": 60,
   "password": "0okmnji9"
 }

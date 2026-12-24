@@ -29,6 +29,9 @@ export const TEXTS = {
   again: { text: "PLAY AGAIN", x: 512, y: 308, size: 12, color: "#999999" },
 };
 
+/** Color around the field. */
+export const OUTSIDE = "#e8eaed";
+
 /** Top left corner of the picture with credits. */
 export const CREDITS_AT = { x: 193, y: 82 };
 

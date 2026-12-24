@@ -1,5 +1,10 @@
 /* Layout of the demo page (game/index.html). Look of the buttons: gcp-css.css. */
 body {
+  /* everything stays in the center of the window, resizing takes space on all sides */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: 100svh;
   margin: 0;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: #3c4043;
@@ -7,15 +12,19 @@ body {
 }
 
 #gate {
-  max-width: 320px;
-  margin: 20vh auto 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 352px;
+  margin: 0 auto;
   padding: 16px;
 }
 
 main {
   box-sizing: border-box;
-  /* --game-width is changed by dragging the corner (resize.ts), 32px is the padding */
-  width: calc(var(--game-width, 1152px) + 32px);
+  /* --game-width: width of the field, changed by dragging the corner (resize.ts).
+     --game-extend: how many times wider the canvas is, because of the space around the field.
+     32px is the padding */
+  width: calc(var(--game-width, 1152px) * var(--game-extend, 1) + 32px);
   max-width: 100%;
   margin: 0 auto;
   padding: 16px;
@@ -59,6 +68,9 @@ main {
   }
 
   .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
     margin-top: 16px;
     font-size: 14px;
 

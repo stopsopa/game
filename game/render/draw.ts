@@ -4,7 +4,7 @@
  * Order: background, everything on the field sorted by depth, overlay with texts.
  */
 import { GREEN_FRAMES, METER, partsAt, RED_FRAMES, SHADOW_FRAMES } from "../content/sprites.ts";
-import { CREDITS_AT, FONT, SECTIONS, TEXTS, type Fade } from "../content/titles.ts";
+import { CREDITS_AT, FONT, OUTSIDE, SECTIONS, TEXTS, type Fade } from "../content/titles.ts";
 import { STAGE } from "../content/tuning.ts";
 import type { Ball, Figure, GameState } from "../sim/state.ts";
 import type { View } from "./scale.ts";
@@ -15,7 +15,9 @@ type Label = { text: string; x: number; y: number; size: number; color: string; 
 
 export function draw(canvas: Canvas, view: View, images: Images, state: GameState): void {
   canvas.setTransform(1, 0, 0, 1, 0, 0);
-  canvas.clearRect(0, 0, view.width, view.height);
+  // seen only around the field: with extra space or when the element has other proportions
+  canvas.fillStyle = OUTSIDE;
+  canvas.fillRect(0, 0, view.width, view.height);
   canvas.setTransform(view.scale, 0, 0, view.scale, view.offsetX, view.offsetY);
   canvas.save();
   canvas.beginPath();

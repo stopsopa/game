@@ -17,10 +17,11 @@ export type View = {
 
 export type Size = { width: number; height: number };
 
-export function fit(logical: Size, css: Size, ratio: number): View {
+/** `margin`: empty space to keep on every side of the logical area, in logical pixels. */
+export function fit(logical: Size, css: Size, ratio: number, margin = 0): View {
   const width = Math.max(1, Math.round(css.width * ratio));
   const height = Math.max(1, Math.round(css.height * ratio));
-  const scale = Math.min(width / logical.width, height / logical.height);
+  const scale = Math.min(width / (logical.width + margin * 2), height / (logical.height + margin * 2));
   return {
     width,
     height,

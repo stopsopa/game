@@ -18,6 +18,13 @@ describe("scale", () => {
     assert.deepStrictEqual(toLogical(view, 592, 370), { x: 592, y: 320 });
   });
 
+  it("margin: the field stays in the middle, space around it has positions outside of the field", () => {
+    const view = fit(STAGE, { width: 712, height: 440 }, 1, 60);
+    assert.deepStrictEqual([view.scale, view.offsetX, view.offsetY], [1, 60, 60]);
+    assert.deepStrictEqual(toLogical(view, 60, 60), { x: 0, y: 0 });
+    assert.deepStrictEqual(toLogical(view, 712, 440), { x: 652, y: 380 });
+  });
+
   it("hidden element does not break it", () => {
     const view = fit(STAGE, { width: 0, height: 0 }, 1);
     assert.ok(view.width === 1 && view.height === 1 && view.scale > 0);

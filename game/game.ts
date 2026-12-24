@@ -30,6 +30,8 @@ export type MountOptions = {
   muted?: boolean;
   /** figures of the player can go everywhere, not only to their side of the diagonal */
   freeMove?: boolean;
+  /** empty space around the field, to have where to move the pointer. Its size: settings.json */
+  extraSpace?: boolean;
   /** loading, from 0 to 1 */
   onProgress?: (done: number) => void;
   /** everything what happens in the game: throws, hits, levels, the end */
@@ -46,6 +48,7 @@ export type Game = {
   setMuted: (muted: boolean) => void;
   /** can be changed during the game */
   setFreeMove: (freeMove: boolean) => void;
+  setExtraSpace: (extraSpace: boolean) => void;
 };
 
 function createCanvas(parent: HTMLElement): HTMLCanvasElement {
@@ -74,7 +77,7 @@ function pinSize(canvas: HTMLCanvasElement): void {
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
   const settings = await loadSettings();
   const { seed = Math.floor(Math.random() * 2 ** 32), level = settings.level, speed = 1 } = options;
-  const { muted = false, freeMove = false, onProgress, onEvent } = options;
+  const { muted = false, freeMove = false, extraSpace = false, onProgress, onEvent } = options;
   const state = createState(seed, level, settings.roundEndPauseMs);
   state.freeMove = freeMove;
 
@@ -105,7 +108,18 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
   // dragging a figure with a finger must not scroll the page
   canvas.style.touchAction = "none";
 
-  const measure = () => fit(STAGE, { width: canvas.clientWidth, height: canvas.clientHeight }, devicePixelRatio);
+  let margin = 0;
+  const setMargin = (isOn: boolean): void => {
+    margin = isOn ? settings.extraSpace : 0;
+    // size of a given canvas belongs to the page, there the field gets smaller instead
+    if (!isGivenCanvas) {
+      canvas.style.aspectRatio = `${STAGE.width + margin * 2} / ${STAGE.height + margin * 2}`;
+    }
+  };
+  setMargin(extraSpace);
+
+  const measure = () =>
+    fit(STAGE, { width: canvas.clientWidth, height: canvas.clientHeight }, devicePixelRatio, margin);
   let view = measure();
   const render = (): void => draw(context, view, images, state);
   const resize = (): void => {
@@ -162,6 +176,10 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
     setMuted: audio.setMuted,
     setFreeMove(value) {
       state.freeMove = value;
+    },
+    setExtraSpace(value) {
+      setMargin(value);
+      resize();
     },
     destroy() {
       loop.stop();

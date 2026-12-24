@@ -61,6 +61,11 @@ export function createInput(
   canvas.addEventListener(
     "pointermove",
     (event) => {
+      // no button is down anymore: the release happened where the browser did not tell us about it
+      // (outside of the window), without this the figure would stick to the mouse
+      if (event.buttons === 0) {
+        release(event);
+      }
       if (active === null || active === event.pointerId) {
         move(event);
       }
@@ -69,6 +74,7 @@ export function createInput(
   );
   canvas.addEventListener("pointerup", release, { signal });
   canvas.addEventListener("pointercancel", release, { signal });
+  canvas.addEventListener("lostpointercapture", release, { signal });
   canvas.addEventListener(
     "pointerleave",
     () => {
