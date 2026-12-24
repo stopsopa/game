@@ -118,6 +118,19 @@ describe("simulation", () => {
     assert.strictEqual(transitions, 9);
   });
 
+  it("roundEndPauseMs is added after that sound", () => {
+    const state = createState(1, 1, 1500);
+    step(state);
+    for (const figure of greens(state)) {
+      figure.dead = true;
+    }
+    state.outSoundEnd = state.tick + 3;
+    wait(state, 32);
+    assert.strictEqual(state.level, 1);
+    step(state);
+    assert.strictEqual(state.level, 2);
+  });
+
   it("all figures of the player lost while waiting for the next level: the level is still won", () => {
     const state = createState(1);
     step(state);

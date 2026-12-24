@@ -186,7 +186,7 @@ function checkProgress(context: Context): void {
   const { state } = context;
   if (state.over === null && greens(state).every(({ dead }) => dead)) {
     // the level is won: let the last figure be heard, balls still in the air can't turn it into a defeat
-    if (state.tick < state.outSoundEnd) {
+    if (state.tick < state.outSoundEnd + state.roundEndPause) {
       return;
     }
     if (state.level === state.levels.length) {

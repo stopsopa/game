@@ -44,6 +44,7 @@ Given a `<div>` it creates the `<canvas>` itself.
 game/
   game.ts            mount: preload → state → loop
   index.html         demo page
+  settings.json      central settings, loaded by mount (settings.ts)
   loop.ts            fixed timestep accumulator, speed multiplier
   input.ts           pointer events → intents in logical coordinates
   sim/               pure logic, no DOM, no time, no Math.random

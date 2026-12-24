@@ -1,9 +1,10 @@
 /**
  * Entry of the game: mount(element) and it plays. The only module which connects the simulation with the browser.
  *
- * 1. find or create the canvas
- * 2. load everything
- * 3. every tick: intents -> step() -> sounds, every frame: draw()
+ * 1. read settings.json
+ * 2. find or create the canvas
+ * 3. load everything
+ * 4. every tick: intents -> step() -> sounds, every frame: draw()
  *
  *   import { mount } from "./game.js";
  *   const game = await mount(document.querySelector("#game"));
@@ -16,13 +17,14 @@ import { createInput } from "./input.ts";
 import { createLoop } from "./loop.ts";
 import { draw } from "./render/draw.ts";
 import { fit, toLogical } from "./render/scale.ts";
+import { loadSettings } from "./settings.ts";
 import { createState, type GameEvent } from "./sim/state.ts";
 import { step } from "./sim/step.ts";
 
 export type MountOptions = {
   /** the same seed and the same moves give the same game. Default: random */
   seed?: number;
-  /** level to start from, 1 - 9 */
+  /** level to start from, 1 - 9. Default: settings.json */
   level?: number;
   speed?: number;
   muted?: boolean;
@@ -66,8 +68,10 @@ function pinSize(canvas: HTMLCanvasElement): void {
 }
 
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
-  const { seed = Math.floor(Math.random() * 2 ** 32), level = 1, speed = 1, muted = false, onProgress, onEvent } = options;
-  const state = createState(seed, level);
+  const settings = await loadSettings();
+  const { seed = Math.floor(Math.random() * 2 ** 32), level = settings.level, speed = 1 } = options;
+  const { muted = false, onProgress, onEvent } = options;
+  const state = createState(seed, level, settings.roundEndPauseMs);
 
   const isGivenCanvas = target instanceof HTMLCanvasElement;
   const canvas = isGivenCanvas ? target : createCanvas(target);

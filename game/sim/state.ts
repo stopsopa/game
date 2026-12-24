@@ -5,7 +5,7 @@
  */
 import { SOUNDS_CLIP, TITLES_CLIP } from "../content/clips.ts";
 import { BONUS, LEVELS, LEVEL_COUNT, type Level } from "../content/levels.ts";
-import { DEPTH } from "../content/tuning.ts";
+import { DEPTH, TICKS_PER_SECOND } from "../content/tuning.ts";
 import type { Point } from "./bounds.ts";
 import { createClip, type ClipState } from "./clip.ts";
 import { createRng, random, type Rng } from "./rng.ts";
@@ -94,6 +94,8 @@ export type GameState = {
   over: "win" | "lose" | null;
   /** tick at which sounds of figures taken out have ended, a finished level waits for it */
   outSoundEnd: number;
+  /** additional ticks of waiting after that sound */
+  roundEndPause: number;
   figures: Figure[];
   balls: Ball[];
   sounds: ClipState;
@@ -107,7 +109,7 @@ export type GameState = {
   nextDepth: { shadow: number; ground: number; live: number };
 };
 
-export function createState(seed: number, level = 1): GameState {
+export function createState(seed: number, level = 1, roundEndPauseMs = 0): GameState {
   if (!Number.isInteger(level) || level < 1 || level > LEVEL_COUNT) {
     throw new RangeError(`level has to be an integer from 1 to ${LEVEL_COUNT}`);
   }
@@ -122,6 +124,7 @@ export function createState(seed: number, level = 1): GameState {
     score: 0,
     over: null,
     outSoundEnd: 0,
+    roundEndPause: Math.ceil((roundEndPauseMs * TICKS_PER_SECOND) / 1000),
     figures: [],
     balls: [],
     sounds: createClip(SOUNDS_CLIP, { rng }),
