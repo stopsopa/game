@@ -28,6 +28,10 @@ main {
   max-width: 100%;
   margin: 0 auto;
   padding: 16px;
+  /* a finger held on the game or next to it must not select the page, Safari needs the prefix */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 
   canvas {
     border-radius: 8px;

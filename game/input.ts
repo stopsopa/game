@@ -85,6 +85,12 @@ export function createInput(
     { signal },
   );
 
+  // holding a finger is a move in this game, for a phone it means: select text, show the magnifier or a menu.
+  // Pointer events come anyway. Has to be passive: false, otherwise preventDefault is ignored
+  const prevent = (event: Event): void => event.preventDefault();
+  canvas.addEventListener("touchstart", prevent, { signal, passive: false });
+  canvas.addEventListener("contextmenu", prevent, { signal });
+
   return {
     take() {
       const taken = intents;

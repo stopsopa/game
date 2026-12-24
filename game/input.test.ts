@@ -14,7 +14,7 @@ function setup() {
       Object.assign(new Event(type), { clientX: x, clientY: y, buttons, button: 0, pointerId: 1, pointerType }),
     );
   };
-  return { input, fire };
+  return { canvas, input, fire };
 }
 
 describe("input", () => {
@@ -41,6 +41,15 @@ describe("input", () => {
     assert.deepStrictEqual(input.take(), [{ type: "release" }, { type: "move", x: 50, y: 50 }]);
     fire("pointerdown", 50, 50, 1);
     assert.deepStrictEqual(input.take(), [{ type: "press", x: 50, y: 50 }]);
+  });
+
+  it("holding a finger does not start selecting or open a menu", () => {
+    const { canvas } = setup();
+    for (const type of ["touchstart", "contextmenu"]) {
+      const event = new Event(type, { cancelable: true });
+      canvas.dispatchEvent(event);
+      assert.strictEqual(event.defaultPrevented, true, type);
+    }
   });
 
   it("lifted finger is not over the field anymore", () => {
