@@ -59,6 +59,7 @@
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
+      import { startAnalytics } from "./demo/analytics.js";
       import { unlock } from "./demo/gate.js";
       import { params } from "./demo/params.js";
       import { makeResizable } from "./demo/resize.js";
@@ -88,7 +89,9 @@
       const speeds = [...byId("speeds").querySelectorAll("button")];
 
       try {
+        const onEvent = await startAnalytics();
         const game = await mount(byId("game"), {
+          onEvent,
           freeMove: params.getParams().freeMove,
           onProgress: (done) => {
             status.textContent = `Loading ${Math.round(done * 100)}%`;

@@ -17,5 +17,9 @@ describe("settings", () => {
     assert.throws(() => parseSettings({ level: 1 }), /roundEndPauseMs/);
     assert.throws(() => parseSettings({ level: 1, roundEndPauseMs: -1 }), /roundEndPauseMs/);
     assert.throws(() => parseSettings({ level: 1, roundEndPauseMs: 0 }), /password/);
+    for (const googleAnalyticsId of [undefined, "UA-123", "G-abc"]) {
+      const settings = { level: 1, roundEndPauseMs: 0, password: "", googleAnalyticsId };
+      assert.throws(() => parseSettings(settings), /googleAnalyticsId/);
+    }
   });
 });
