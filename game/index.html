@@ -38,7 +38,6 @@
       <p id="status" role="status" data-testid="game-status">Loading 0%</p>
       <div class="gcp-css controls">
         <button type="button" class="secondary" id="pause" data-testid="game-pause" disabled>Pause</button>
-        <button type="button" class="secondary" id="mute" data-testid="game-mute" disabled>Mute</button>
         <div class="button-group" id="speeds" role="group" aria-label="Speed">
           <button type="button" data-speed="1" data-testid="game-speed-1" aria-pressed="true" disabled>x1</button>
           <button type="button" data-speed="2" data-testid="game-speed-2" aria-pressed="false" class="secondary" disabled>
@@ -64,6 +63,7 @@
         <label>
           <input type="checkbox" id="extra-space" data-testid="game-extra-space" disabled /> Extra space around the arena
         </label>
+        <label><input type="checkbox" id="mute" data-testid="game-mute" disabled /> Mute</label>
       </div>
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
@@ -137,24 +137,20 @@
 
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
-          const { freeMove: isFree, extraSpace: isExtended } = params.getParams();
+          const { freeMove: isFree, extraSpace: isExtended, muted } = params.getParams();
           freeMove.checked = isFree;
           game.setFreeMove(isFree);
           extraSpace.checked = isExtended;
           extendCanvas(isExtended);
           game.setExtraSpace(isExtended);
+          mute.checked = muted;
+          game.setMuted(muted);
         };
         params.subscribe(applyParams);
         applyParams();
         freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
         extraSpace.addEventListener("change", () => params.setParam("extraSpace", extraSpace.checked));
-
-        let muted = false;
-        mute.addEventListener("click", () => {
-          muted = !muted;
-          mute.textContent = muted ? "Unmute" : "Mute";
-          game.setMuted(muted);
-        });
+        mute.addEventListener("change", () => params.setParam("muted", mute.checked));
 
         for (const button of speeds) {
           button.addEventListener("click", () => {
