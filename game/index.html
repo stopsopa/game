@@ -11,7 +11,9 @@
   </head>
   <body>
     <main>
-      <div id="game" data-testid="game"></div>
+      <div id="game" data-testid="game">
+        <div id="resize" data-testid="game-resize"></div>
+      </div>
       <p id="status" role="status" data-testid="game-status">Loading 0%</p>
       <div class="gcp-css controls">
         <button type="button" class="secondary" id="pause" data-testid="game-pause" disabled>Pause</button>
@@ -36,12 +38,15 @@
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
+      import { makeResizable } from "./demo/resize.js";
       import { mount } from "./game.js";
 
       const byId = (id) => document.getElementById(id);
       const status = byId("status");
       const pause = byId("pause");
       const mute = byId("mute");
+      makeResizable({ handle: byId("resize"), box: byId("game"), target: document.querySelector("main") });
+
       const speeds = [...byId("speeds").querySelectorAll("button")];
 
       try {

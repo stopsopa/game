@@ -8,13 +8,36 @@ body {
 
 main {
   box-sizing: border-box;
-  max-width: 1184px;
+  /* --game-width is changed by dragging the corner (resize.ts), 32px is the padding */
+  width: calc(var(--game-width, 1152px) + 32px);
+  max-width: 100%;
   margin: 0 auto;
   padding: 16px;
 
   canvas {
     border-radius: 8px;
     outline: 1px solid #dadce0;
+  }
+
+  #game {
+    position: relative;
+  }
+
+  /* just outside of the corner, not to take presses from the game */
+  #resize {
+    position: absolute;
+    right: -14px;
+    bottom: -14px;
+    width: 18px;
+    height: 18px;
+    cursor: nwse-resize;
+    touch-action: none;
+    background: linear-gradient(135deg, transparent 50%, #99999b 50% 58%, transparent 58% 72%, #99999b 72% 80%, transparent 80%);
+
+    &:hover,
+    &:active {
+      background: linear-gradient(135deg, transparent 50%, #1a73e8 50% 58%, transparent 58% 72%, #1a73e8 72% 80%, transparent 80%);
+    }
   }
 
   .controls {
