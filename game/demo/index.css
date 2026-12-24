@@ -6,6 +6,12 @@ body {
   background: #ffffff;
 }
 
+#gate {
+  max-width: 320px;
+  margin: 20vh auto 0;
+  padding: 16px;
+}
+
 main {
   box-sizing: border-box;
   /* --game-width is changed by dragging the corner (resize.ts), 32px is the padding */

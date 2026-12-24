@@ -10,7 +10,22 @@
     <link rel="stylesheet" href="./demo/index.css" />
   </head>
   <body>
-    <main>
+    <form id="gate" class="gcp-css" data-testid="gate" hidden>
+      <div class="input-wrapper" id="password-field">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder=" "
+          autocomplete="current-password"
+          data-testid="gate-password"
+        />
+        <label for="password">Password</label>
+        <div class="error" id="password-error" role="alert">Wrong password</div>
+      </div>
+      <button type="submit" data-testid="gate-submit">Enter</button>
+    </form>
+    <main hidden>
       <div id="game" data-testid="game">
         <div id="resize" data-testid="game-resize"></div>
       </div>
@@ -44,11 +59,25 @@
       <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
+      import { unlock } from "./demo/gate.js";
       import { params } from "./demo/params.js";
       import { makeResizable } from "./demo/resize.js";
       import { mount } from "./game.js";
 
       const byId = (id) => document.getElementById(id);
+
+      // nothing of the game is loaded before the password is accepted
+      await unlock({
+        form: byId("gate"),
+        field: byId("password-field"),
+        input: byId("password"),
+        content: document.querySelector("main"),
+      }).catch((error) => {
+        document.querySelector("main").hidden = false;
+        byId("status").textContent = `The game can't start: ${error.message}`;
+        throw error;
+      });
+
       const status = byId("status");
       const pause = byId("pause");
       const mute = byId("mute");

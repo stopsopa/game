@@ -16,5 +16,6 @@ describe("settings", () => {
     assert.throws(() => parseSettings({ level: 1.5, roundEndPauseMs: 0 }), /level/);
     assert.throws(() => parseSettings({ level: 1 }), /roundEndPauseMs/);
     assert.throws(() => parseSettings({ level: 1, roundEndPauseMs: -1 }), /roundEndPauseMs/);
+    assert.throws(() => parseSettings({ level: 1, roundEndPauseMs: 0 }), /password/);
   });
 });
