@@ -7,7 +7,7 @@ const STAGE = { width: 592, height: 320 };
 describe("scale", () => {
   it("backing store is css size x devicePixelRatio", () => {
     const view = fit(STAGE, { width: 1184, height: 640 }, 2);
-    assert.deepStrictEqual(view, { width: 2368, height: 1280, scale: 4, offsetX: 0, offsetY: 0, ratio: 2 });
+    assert.deepStrictEqual(view, { width: 2368, height: 1280, scale: 4, offsetX: 0, offsetY: 0, margin: 0, ratio: 2 });
     assert.deepStrictEqual(toLogical(view, 592, 320), { x: 296, y: 160 });
   });
 

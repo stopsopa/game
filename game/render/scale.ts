@@ -11,6 +11,8 @@ export type View = {
   /** margins when the element has different proportions, in physical pixels */
   offsetX: number;
   offsetY: number;
+  /** empty space around the logical area, in logical pixels */
+  margin: number;
   /** physical pixels per css pixel */
   ratio: number;
 };
@@ -28,6 +30,7 @@ export function fit(logical: Size, css: Size, ratio: number, margin = 0): View {
     scale,
     offsetX: (width - logical.width * scale) / 2,
     offsetY: (height - logical.height * scale) / 2,
+    margin,
     ratio,
   };
 }

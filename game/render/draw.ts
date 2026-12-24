@@ -21,10 +21,13 @@ export function draw(canvas: Canvas, view: View, images: Images, state: GameStat
   canvas.setTransform(view.scale, 0, 0, view.scale, view.offsetX, view.offsetY);
   canvas.save();
   canvas.beginPath();
-  canvas.rect(0, 0, STAGE.width, STAGE.height);
+  // with extra space around the field everything what stands or flies there is visible too
+  canvas.rect(...visibleArea(view));
   canvas.clip();
 
-  canvas.drawImage(images.background, 0, 0);
+  // the picture is a bit wider than the field
+  const { width, height } = STAGE;
+  canvas.drawImage(images.background, 0, 0, width, height, 0, 0, width, height);
   const layers = [
     ...state.figures.map((figure) => ({
       depth: figure.depth,
@@ -41,9 +44,13 @@ export function draw(canvas: Canvas, view: View, images: Images, state: GameStat
   for (const { paint } of layers.sort((a, b) => a.depth - b.depth)) {
     paint();
   }
-  drawTitles(canvas, images, state);
+  drawTitles(canvas, view, images, state);
 
   canvas.restore();
+}
+
+function visibleArea({ margin }: View): [x: number, y: number, width: number, height: number] {
+  return [-margin, -margin, STAGE.width + margin * 2, STAGE.height + margin * 2];
 }
 
 function drawShadow(canvas: Canvas, images: Images, ball: Ball): void {
@@ -99,7 +106,7 @@ function drawLabel(canvas: Canvas, { text, x, y, size, color, align = "left" }: 
   canvas.globalAlpha = 1;
 }
 
-function drawTitles(canvas: Canvas, images: Images, state: GameState): void {
+function drawTitles(canvas: Canvas, view: View, images: Images, state: GameState): void {
   const { frame, flags } = state.titles;
   const section = Object.entries(SECTIONS).find(([, { from, to }]) => frame >= from && frame <= to);
   if (!flags.visible || !section) {
@@ -109,7 +116,7 @@ function drawTitles(canvas: Canvas, images: Images, state: GameState): void {
 
   canvas.globalAlpha = fadeAt(veil, frame);
   canvas.fillStyle = "#ffffff";
-  canvas.fillRect(0, 0, STAGE.width, STAGE.height);
+  canvas.fillRect(...visibleArea(view));
   canvas.globalAlpha = 1;
 
   const alpha = fadeAt(title, frame);
