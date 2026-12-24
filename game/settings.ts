@@ -7,14 +7,13 @@
  *   final win. The length of that sound itself is always waited for, 0 means no extra pause
  * - password: asked for by the demo page before the game is shown, "" means no password. Everybody who knows the
  *   url of settings.json can read it
- * - googleAnalyticsId: measurement id "G-XXXXXXXXXX" for the demo page, "" turns Google Analytics off
  *
  * Numbers which decide how the game plays (speeds, hit points...) are in content/tuning.ts.
  */
-export type Settings = { level: number; roundEndPauseMs: number; password: string; googleAnalyticsId: string };
+export type Settings = { level: number; roundEndPauseMs: number; password: string };
 
 export function parseSettings(data: unknown): Settings {
-  const { level, roundEndPauseMs, password, googleAnalyticsId } = (data ?? {}) as Record<string, unknown>;
+  const { level, roundEndPauseMs, password } = (data ?? {}) as Record<string, unknown>;
   if (typeof level !== "number" || !Number.isInteger(level) || level < 1) {
     throw new Error("settings.json: level has to be an integer from 1");
   }
@@ -24,10 +23,7 @@ export function parseSettings(data: unknown): Settings {
   if (typeof password !== "string") {
     throw new Error("settings.json: password has to be a text, \"\" for no password");
   }
-  if (typeof googleAnalyticsId !== "string" || !/^(G-[A-Z0-9]+)?$/.test(googleAnalyticsId)) {
-    throw new Error('settings.json: googleAnalyticsId has to look like "G-XXXXXXXXXX", "" turns it off');
-  }
-  return { level, roundEndPauseMs, password, googleAnalyticsId };
+  return { level, roundEndPauseMs, password };
 }
 
 export async function loadSettings(): Promise<Settings> {
