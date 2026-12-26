@@ -8,6 +8,8 @@ export type GameAudio = {
   play: (name: string) => void;
   unlock: () => void;
   setMuted: (muted: boolean) => void;
+  /** from 0 to 1, kept also while muted */
+  setVolume: (level: number) => void;
   /** silence for the time of a pause, also stops sounds in the middle */
   suspend: () => void;
   destroy: () => void;
@@ -16,6 +18,11 @@ export type GameAudio = {
 export function createAudio(context: AudioContext, sounds: Map<string, AudioBuffer>): GameAudio {
   const volume = context.createGain();
   volume.connect(context.destination);
+  let isMuted = false;
+  let level = 1;
+  const applyGain = (): void => {
+    volume.gain.value = isMuted ? 0 : level;
+  };
 
   // closing the context while it is being resumed rejects, nothing to do about it
   const ignore = (): void => {};
@@ -37,7 +44,12 @@ export function createAudio(context: AudioContext, sounds: Map<string, AudioBuff
       }
     },
     setMuted(muted) {
-      volume.gain.value = muted ? 0 : 1;
+      isMuted = muted;
+      applyGain();
+    },
+    setVolume(value) {
+      level = Math.min(1, Math.max(0, value));
+      applyGain();
     },
     suspend() {
       context.suspend().catch(ignore);

@@ -32,11 +32,8 @@
       <button type="submit" data-testid="gate-submit">Enter</button>
     </form>
     <main hidden>
-      <div id="game" data-testid="game">
-        <div id="resize" data-testid="game-resize"></div>
-      </div>
-      <p id="status" role="status" data-testid="game-status">Loading 0%</p>
-      <div class="gcp-css controls">
+      <canvas id="game" data-testid="game-canvas"></canvas>
+      <div class="gcp-css bar" data-testid="game-bar">
         <button type="button" class="secondary" id="pause" data-testid="game-pause" disabled>Pause</button>
         <div class="button-group" id="speeds" role="group" aria-label="Speed">
           <button type="button" data-speed="1" data-testid="game-speed-1" aria-pressed="true" disabled>x1</button>
@@ -55,28 +52,30 @@
           </button>
         </div>
         <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
-      </div>
-      <div class="gcp-css toggles">
         <label>
           <input type="checkbox" id="free-move" data-testid="game-free-move" disabled /> Move over the entire board
         </label>
         <label>
           <input type="checkbox" id="extra-space" data-testid="game-extra-space" disabled /> Extra space around the arena
         </label>
-        <label class="space-width">
+        <label class="slider">
           Space
           <input type="range" id="space-width" data-testid="game-space-width" min="0" step="5" disabled />
           <output id="space-width-value" for="space-width"></output>
         </label>
+        <label class="slider">
+          Volume
+          <input type="range" id="volume" data-testid="game-volume" min="0" max="100" step="1" disabled />
+          <output id="volume-value" for="volume"></output>
+        </label>
         <label><input type="checkbox" id="mute" data-testid="game-mute" disabled /> Mute</label>
+        <span id="status" role="status" data-testid="game-status">Loading 0%</span>
+        <span class="help">Hold a red figure to charge, drag to move, release to throw.</span>
       </div>
-      <p class="help">Hold a red figure to charge, drag to move, release to throw.</p>
     </main>
     <script type="module">
       import { unlock } from "./demo/gate.js";
       import { createParams, maxSpace } from "./demo/params.js";
-      import { makeResizable } from "./demo/resize.js";
-      import { STAGE } from "./content/tuning.js";
       import { mount } from "./game.js";
       import { loadSettings } from "./settings.js";
 
@@ -101,29 +100,24 @@
       const freeMove = byId("free-move");
       const extraSpace = byId("extra-space");
       const spaceWidth = byId("space-width");
-      makeResizable({ handle: byId("resize"), box: byId("game"), target: document.querySelector("main") });
+      const volume = byId("volume");
 
       const speeds = [...byId("speeds").querySelectorAll("button")];
 
       try {
         const settings = await loadSettings();
-        // the canvas gets bigger by the space around, the field keeps its size
-        const extendCanvas = (space) => {
-          const extend = (STAGE.width + space * 2) / STAGE.width;
-          document.querySelector("main").style.setProperty("--game-extend", extend);
-        };
-
         const params = createParams(settings);
         const getSpace = () => {
           const { extraSpace: isExtended, spaceWidth: width } = params.getParams();
           return isExtended ? width : 0;
         };
-        extendCanvas(getSpace());
         spaceWidth.max = maxSpace(settings);
 
         const game = await mount(byId("game"), {
           freeMove: params.getParams().freeMove,
           muted: params.getParams().muted,
+          volume: params.getParams().volume / 100,
+          // the canvas belongs to the page, so the space is a border which makes the field smaller
           extraSpace: getSpace(),
           onProgress: (done) => {
             status.textContent = `Loading ${Math.round(done * 100)}%`;
@@ -152,15 +146,17 @@
 
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
-          const { freeMove: isFree, extraSpace: isExtended, spaceWidth: width, muted } = params.getParams();
+          const { freeMove: isFree, extraSpace: isExtended, spaceWidth: width, muted, volume: level } = params.getParams();
           freeMove.checked = isFree;
           game.setFreeMove(isFree);
           extraSpace.checked = isExtended;
           spaceWidth.value = width;
           spaceWidth.disabled = !isExtended;
           byId("space-width-value").textContent = width;
-          extendCanvas(getSpace());
           game.setExtraSpace(getSpace());
+          volume.value = level;
+          byId("volume-value").textContent = level;
+          game.setVolume(level / 100);
           mute.checked = muted;
           game.setMuted(muted);
         };
@@ -169,6 +165,7 @@
         freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
         extraSpace.addEventListener("change", () => params.setParam("extraSpace", extraSpace.checked));
         spaceWidth.addEventListener("input", () => params.setParam("spaceWidth", spaceWidth.valueAsNumber));
+        volume.addEventListener("input", () => params.setParam("volume", volume.valueAsNumber));
         mute.addEventListener("change", () => params.setParam("muted", mute.checked));
 
         for (const button of speeds) {
@@ -181,7 +178,7 @@
           });
         }
 
-        for (const control of [pause, mute, restart, ...speeds, freeMove, extraSpace]) {
+        for (const control of [pause, mute, volume, restart, ...speeds, freeMove, extraSpace]) {
           control.disabled = false;
         }
       } catch (error) {

@@ -28,6 +28,8 @@ export type MountOptions = {
   level?: number;
   speed?: number;
   muted?: boolean;
+  /** from 0 to 1. Default: 1 */
+  volume?: number;
   /** figures of the player can go everywhere, not only to their side of the diagonal */
   freeMove?: boolean;
   /** width of the empty space around the field, to have where to move the pointer. In pixels of the field, 0 = none */
@@ -46,6 +48,8 @@ export type Game = {
   restart: () => void;
   setSpeed: (speed: number) => void;
   setMuted: (muted: boolean) => void;
+  /** from 0 to 1 */
+  setVolume: (volume: number) => void;
   /** can be changed during the game */
   setFreeMove: (freeMove: boolean) => void;
   setExtraSpace: (extraSpace: number) => void;
@@ -77,7 +81,7 @@ function pinSize(canvas: HTMLCanvasElement): void {
 export async function mount(target: HTMLCanvasElement | HTMLElement, options: MountOptions = {}): Promise<Game> {
   const settings = await loadSettings();
   const { seed = Math.floor(Math.random() * 2 ** 32), level = settings.level, speed = 1 } = options;
-  const { muted = false, freeMove = false, extraSpace = 0, onProgress, onEvent } = options;
+  const { muted = false, volume = 1, freeMove = false, extraSpace = 0, onProgress, onEvent } = options;
   const state = createState(seed, level, settings.roundEndPauseMs);
   state.freeMove = freeMove;
 
@@ -102,6 +106,7 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
 
   const audio = createAudio(audioContext, sounds);
   audio.setMuted(muted);
+  audio.setVolume(volume);
 
   pinSize(canvas);
   const { touchAction } = canvas.style;
@@ -174,6 +179,7 @@ export async function mount(target: HTMLCanvasElement | HTMLElement, options: Mo
     },
     setSpeed: loop.setSpeed,
     setMuted: audio.setMuted,
+    setVolume: audio.setVolume,
     setFreeMove(value) {
       state.freeMove = value;
     },
