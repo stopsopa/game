@@ -64,6 +64,21 @@ main {
     }
   }
 
+  /* icon in front of the text of a button */
+  .bar button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+
+    svg {
+      flex: none;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
   /* reset and restart at the right end of the bar, away from the controls used during the game */
   #reset {
     margin-left: auto;

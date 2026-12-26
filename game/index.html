@@ -38,7 +38,9 @@
       <canvas id="game" data-testid="game-canvas"></canvas>
       <div class="gcp-css bar" data-testid="game-bar">
         <button type="button" class="secondary" id="pause" data-testid="game-pause" interestfor="tip-pause" disabled>
-          Pause
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" id="pause-icon"><path fill="currentColor" d="M6 18h4c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1H6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1M7 8h2v8H7zm7-2c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h4c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1zm3 10h-2V8h2z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon-placeholder="play" id="resume-icon" hidden><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01"/></svg>
+          <span id="pause-label">Pause</span>
         </button>
         <label class="slider">
           Speed
@@ -62,6 +64,7 @@
         <span id="status" role="status" data-testid="game-status">Loading 0%</span>
         <span class="help">Hold a red figure to charge, drag to move, release to throw.</span>
         <button type="button" class="secondary" id="reset" data-testid="game-reset" interestfor="tip-reset" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.207 2.293a1 1 0 0 1 0 1.414L10.914 5H12.5c4.652 0 8.5 3.848 8.5 8.5S17.152 22 12.5 22S4 18.152 4 13.5a1 1 0 1 1 2 0c0 3.548 2.952 6.5 6.5 6.5s6.5-2.952 6.5-6.5S16.048 7 12.5 7h-1.586l1.293 1.293a1 1 0 0 1-1.414 1.414l-3-3a1 1 0 0 1 0-1.414l3-3a1 1 0 0 1 1.414 0"/></svg>
           Reset
         </button>
         <button
@@ -72,6 +75,7 @@
           interestfor="tip-restart"
           disabled
         >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.252 4v5H9M5.07 8a8 8 0 1 1-.818 6"/></svg>
           Restart
         </button>
       </div>
@@ -136,7 +140,9 @@
         let paused = false;
         const setPaused = (value) => {
           paused = value;
-          pause.textContent = paused ? "Resume" : "Pause";
+          byId("pause-label").textContent = paused ? "Resume" : "Pause";
+          byId("pause-icon").toggleAttribute("hidden", paused);
+          byId("resume-icon").toggleAttribute("hidden", !paused);
           if (paused) {
             game.pause();
           } else {
