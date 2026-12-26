@@ -116,6 +116,22 @@
           }
         };
         pause.addEventListener("click", () => setPaused(!paused));
+        // space pauses from everywhere, also when a button or a slider has the focus: it must not press them
+        document.addEventListener("keydown", (event) => {
+          if (event.code !== "Space") {
+            return;
+          }
+          event.preventDefault();
+          if (!event.repeat) {
+            setPaused(!paused);
+          }
+        });
+        document.addEventListener("keyup", (event) => {
+          // buttons and checkboxes react to space when it is released
+          if (event.code === "Space") {
+            event.preventDefault();
+          }
+        });
 
         restart.addEventListener("click", () => {
           game.restart();
