@@ -64,6 +64,11 @@ main {
     }
   }
 
+  /* alone at the right end of the bar, away from the controls used during the game */
+  #restart {
+    margin-left: auto;
+  }
+
   .slider {
     display: inline-flex;
     gap: 8px;

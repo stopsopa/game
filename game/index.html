@@ -40,7 +40,6 @@
           <input type="range" id="speed" data-testid="game-speed" min="0" max="1" step="any" disabled />
           <output id="speed-value" for="speed"></output>
         </label>
-        <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
         <label>
           <input type="checkbox" id="free-move" data-testid="game-free-move" disabled /> Move over the entire board
         </label>
@@ -57,6 +56,7 @@
         <label><input type="checkbox" id="mute" data-testid="game-mute" disabled /> Mute</label>
         <span id="status" role="status" data-testid="game-status">Loading 0%</span>
         <span class="help">Hold a red figure to charge, drag to move, release to throw.</span>
+        <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
       </div>
     </main>
     <script type="module">
