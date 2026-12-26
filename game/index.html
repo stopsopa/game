@@ -61,14 +61,33 @@
         <label><input type="checkbox" id="mute" data-testid="game-mute" disabled /> Mute</label>
         <span id="status" role="status" data-testid="game-status">Loading 0%</span>
         <span class="help">Hold a red figure to charge, drag to move, release to throw.</span>
-        <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
+        <button type="button" class="secondary" id="reset" data-testid="game-reset" interestfor="tip-reset" disabled>
+          Reset
+        </button>
+        <button
+          type="button"
+          class="secondary"
+          id="restart"
+          data-testid="game-restart"
+          interestfor="tip-restart"
+          disabled
+        >
+          Restart
+        </button>
       </div>
       <span id="tip-pause" popover="hint" data-popover class="top tooltip" data-testid="game-pause-tip">
         Space pauses and resumes too
       </span>
+      <span id="tip-reset" popover="hint" data-popover class="top-right tooltip" data-testid="game-reset-tip">
+        Speed, space, volume and the rest of the switches back to default. The game goes on
+      </span>
+      <span id="tip-restart" popover="hint" data-popover class="top-right tooltip" data-testid="game-restart-tip">
+        Starts the game from the beginning. Speed, space, volume and the switches stay
+      </span>
     </main>
     <script type="module">
       import { unlock } from "./demo/gate.js";
+      import { navigate } from "./demo/queryparams/core/locationStore.js";
       import { createParams, MAX_SPACE, positionToSpeed, speedToPosition } from "./demo/params.js";
       import { mount } from "./game.js";
 
@@ -90,6 +109,7 @@
       const pause = byId("pause");
       const mute = byId("mute");
       const restart = byId("restart");
+      const reset = byId("reset");
       const freeMove = byId("free-move");
       const spaceWidth = byId("space-width");
       const volume = byId("volume");
@@ -148,6 +168,9 @@
           }
         });
 
+        // all the controls keep their state in the url, an empty one means defaults
+        reset.addEventListener("click", () => navigate(""));
+
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
           const { freeMove: isFree, spaceWidth: width, muted, volume: level, speed: times } = params.getParams();
@@ -173,7 +196,7 @@
         volume.addEventListener("input", () => params.setParam("volume", volume.valueAsNumber));
         mute.addEventListener("change", () => params.setParam("muted", mute.checked));
 
-        for (const control of [pause, mute, volume, restart, speed, freeMove, spaceWidth]) {
+        for (const control of [pause, mute, volume, restart, reset, speed, freeMove, spaceWidth]) {
           control.disabled = false;
         }
       } catch (error) {

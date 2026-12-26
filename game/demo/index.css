@@ -64,8 +64,8 @@ main {
     }
   }
 
-  /* alone at the right end of the bar, away from the controls used during the game */
-  #restart {
+  /* reset and restart at the right end of the bar, away from the controls used during the game */
+  #reset {
     margin-left: auto;
   }
 
