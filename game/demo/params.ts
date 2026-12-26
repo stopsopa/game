@@ -2,7 +2,7 @@
  * Switches of the demo page kept in the url, so a reload or a shared link gives the same setup.
  *
  * ?f=1    figures of the player move over the entire board
- * ?w=200  width of the empty border around the field, in pixels of the field. Without it: 0, no border
+ * ?w=200  width of the empty border around the field, in pixels of the field. Without it: 50, ?w=0 for no border
  * ?x=2.5  speed of the game, 0.3 - 20. Without it: 1
  * ?m=1    no sound
  * ?v=40   volume of the sound, 0 - 100. Without it: 30
@@ -66,7 +66,7 @@ export const createParams = () =>
         decode: (value) => value === "1",
       },
       spaceWidth: {
-        default: 0,
+        default: 50,
         key: "w",
         fastChanging: true,
         encode: (value) => String(value),
