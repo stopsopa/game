@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
-import { decodeSpace, decodeVolume, maxSpace } from "./params.ts";
+import { decodeSpace, decodeVolume } from "./params.ts";
 
 describe("params", () => {
   it("width of the space: only numbers from the range of the slider", () => {
@@ -17,11 +17,5 @@ describe("params", () => {
     for (const wrong of ["", "abc", "-1", "101", "Infinity"]) {
       assert.throws(() => decodeVolume(wrong), RangeError);
     }
-  });
-
-  it("the slider reaches the value from settings.json", () => {
-    const settings = { level: 1, roundEndPauseMs: 0, password: "" };
-    assert.strictEqual(maxSpace({ ...settings, extraSpace: 140 }), 300);
-    assert.strictEqual(maxSpace({ ...settings, extraSpace: 500 }), 500);
   });
 });

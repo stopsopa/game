@@ -55,12 +55,9 @@
         <label>
           <input type="checkbox" id="free-move" data-testid="game-free-move" disabled /> Move over the entire board
         </label>
-        <label>
-          <input type="checkbox" id="extra-space" data-testid="game-extra-space" disabled /> Extra space around the arena
-        </label>
         <label class="slider">
           Space
-          <input type="range" id="space-width" data-testid="game-space-width" min="0" step="5" disabled />
+          <input type="range" id="space-width" data-testid="game-space-width" min="0" step="5" value="0" disabled />
           <output id="space-width-value" for="space-width"></output>
         </label>
         <label class="slider">
@@ -75,9 +72,8 @@
     </main>
     <script type="module">
       import { unlock } from "./demo/gate.js";
-      import { createParams, maxSpace } from "./demo/params.js";
+      import { createParams, MAX_SPACE } from "./demo/params.js";
       import { mount } from "./game.js";
-      import { loadSettings } from "./settings.js";
 
       const byId = (id) => document.getElementById(id);
 
@@ -98,27 +94,21 @@
       const mute = byId("mute");
       const restart = byId("restart");
       const freeMove = byId("free-move");
-      const extraSpace = byId("extra-space");
       const spaceWidth = byId("space-width");
       const volume = byId("volume");
 
       const speeds = [...byId("speeds").querySelectorAll("button")];
 
       try {
-        const settings = await loadSettings();
-        const params = createParams(settings);
-        const getSpace = () => {
-          const { extraSpace: isExtended, spaceWidth: width } = params.getParams();
-          return isExtended ? width : 0;
-        };
-        spaceWidth.max = maxSpace(settings);
+        const params = createParams();
+        spaceWidth.max = MAX_SPACE;
 
         const game = await mount(byId("game"), {
           freeMove: params.getParams().freeMove,
           muted: params.getParams().muted,
           volume: params.getParams().volume / 100,
           // the canvas belongs to the page, so the space is a border which makes the field smaller
-          extraSpace: getSpace(),
+          extraSpace: params.getParams().spaceWidth,
           onProgress: (done) => {
             status.textContent = `Loading ${Math.round(done * 100)}%`;
           },
@@ -146,14 +136,12 @@
 
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
-          const { freeMove: isFree, extraSpace: isExtended, spaceWidth: width, muted, volume: level } = params.getParams();
+          const { freeMove: isFree, spaceWidth: width, muted, volume: level } = params.getParams();
           freeMove.checked = isFree;
           game.setFreeMove(isFree);
-          extraSpace.checked = isExtended;
           spaceWidth.value = width;
-          spaceWidth.disabled = !isExtended;
           byId("space-width-value").textContent = width;
-          game.setExtraSpace(getSpace());
+          game.setExtraSpace(width);
           volume.value = level;
           byId("volume-value").textContent = level;
           game.setVolume(level / 100);
@@ -163,7 +151,6 @@
         params.subscribe(applyParams);
         applyParams();
         freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
-        extraSpace.addEventListener("change", () => params.setParam("extraSpace", extraSpace.checked));
         spaceWidth.addEventListener("input", () => params.setParam("spaceWidth", spaceWidth.valueAsNumber));
         volume.addEventListener("input", () => params.setParam("volume", volume.valueAsNumber));
         mute.addEventListener("change", () => params.setParam("muted", mute.checked));
@@ -178,7 +165,7 @@
           });
         }
 
-        for (const control of [pause, mute, volume, restart, ...speeds, freeMove, extraSpace]) {
+        for (const control of [pause, mute, volume, restart, ...speeds, freeMove, spaceWidth]) {
           control.disabled = false;
         }
       } catch (error) {

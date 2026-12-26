@@ -2,19 +2,15 @@
  * Switches of the demo page kept in the url, so a reload or a shared link gives the same setup.
  *
  * ?f=1    figures of the player move over the entire board
- * ?s=1    empty space around the field
- * ?w=200  width of that space, without it: extraSpace from settings.json
+ * ?w=200  width of the empty border around the field, in pixels of the field. Without it: 0, no border
  * ?m=1    no sound
  * ?v=40   volume of the sound, 0 - 100
  */
-import type { Settings } from "../settings.ts";
 import { createLocationStore } from "./queryparams/core/locationStore.js";
 import { createQueryParams } from "./queryparams/core/queryParams.js";
 
-/** End of the slider, unless settings.json asks for more. */
-const MAX_SPACE = 300;
-
-export const maxSpace = ({ extraSpace }: Settings): number => Math.max(MAX_SPACE, extraSpace);
+/** End of the slider. */
+export const MAX_SPACE = 300;
 
 /** Text from the url -> width of the space. Throws when it is wrong, the library uses the default then. */
 export function decodeSpace(text: string, max: number): number {
@@ -34,7 +30,7 @@ export function decodeVolume(text: string): number {
   return value;
 }
 
-export const createParams = (settings: Settings) =>
+export const createParams = () =>
   createLocationStore(
     createQueryParams({
       freeMove: {
@@ -43,18 +39,12 @@ export const createParams = (settings: Settings) =>
         encode: (value) => (value ? "1" : "0"),
         decode: (value) => value === "1",
       },
-      extraSpace: {
-        default: false,
-        key: "s",
-        encode: (value) => (value ? "1" : "0"),
-        decode: (value) => value === "1",
-      },
       spaceWidth: {
-        default: settings.extraSpace,
+        default: 0,
         key: "w",
         fastChanging: true,
         encode: (value) => String(value),
-        decode: (value) => decodeSpace(value, maxSpace(settings)),
+        decode: (value) => decodeSpace(value, MAX_SPACE),
       },
       volume: {
         default: 100,
