@@ -5,7 +5,7 @@
  * ?w=200  width of the empty border around the field, in pixels of the field. Without it: 50, ?w=0 for no border
  * ?x=2.5  speed of the game, 0.3 - 20. Without it: 1
  * ?m=1    no sound
- * ?v=40   volume of the sound, 0 - 100. Without it: 30
+ * ?v=40   volume of the sound, 0 - 100. Without it: 15
  */
 import { createLocationStore } from "./queryparams/core/locationStore.js";
 import { createQueryParams } from "./queryparams/core/queryParams.js";
@@ -80,7 +80,7 @@ export const createParams = () =>
         decode: decodeSpeed,
       },
       volume: {
-        default: 30,
+        default: 15,
         key: "v",
         fastChanging: true,
         encode: (value) => String(value),
