@@ -7,5 +7,5 @@
 Directory where to copy icon svg files in this project is `game/demo/icons`
 
 - [pause, hold, suspend](game/demo/icons/boxicons-pause.svg) `boxicons:pause`
-- [reset, undo](game/demo/icons/mi-undo.svg) `mi:undo`
+- [reset, power](game/demo/icons/boxicons-power.svg) `boxicons:power`
 - [restart, replay, reload](game/demo/icons/humbleicons-restart.svg) `humbleicons:restart`
