@@ -35,22 +35,11 @@
       <canvas id="game" data-testid="game-canvas"></canvas>
       <div class="gcp-css bar" data-testid="game-bar">
         <button type="button" class="secondary" id="pause" data-testid="game-pause" disabled>Pause</button>
-        <div class="button-group" id="speeds" role="group" aria-label="Speed">
-          <button type="button" data-speed="1" data-testid="game-speed-1" aria-pressed="true" disabled>x1</button>
-          <button type="button" data-speed="2" data-testid="game-speed-2" aria-pressed="false" class="secondary" disabled>
-            x2
-          </button>
-          <button
-            type="button"
-            data-speed="10"
-            data-testid="game-speed-10"
-            aria-pressed="false"
-            class="secondary"
-            disabled
-          >
-            x10
-          </button>
-        </div>
+        <label class="slider">
+          Speed
+          <input type="range" id="speed" data-testid="game-speed" min="0" max="1" step="any" disabled />
+          <output id="speed-value" for="speed"></output>
+        </label>
         <button type="button" class="secondary" id="restart" data-testid="game-restart" disabled>Restart</button>
         <label>
           <input type="checkbox" id="free-move" data-testid="game-free-move" disabled /> Move over the entire board
@@ -72,7 +61,7 @@
     </main>
     <script type="module">
       import { unlock } from "./demo/gate.js";
-      import { createParams, MAX_SPACE } from "./demo/params.js";
+      import { createParams, MAX_SPACE, positionToSpeed, speedToPosition } from "./demo/params.js";
       import { mount } from "./game.js";
 
       const byId = (id) => document.getElementById(id);
@@ -97,7 +86,7 @@
       const spaceWidth = byId("space-width");
       const volume = byId("volume");
 
-      const speeds = [...byId("speeds").querySelectorAll("button")];
+      const speed = byId("speed");
 
       try {
         const params = createParams();
@@ -106,6 +95,7 @@
         const game = await mount(byId("game"), {
           freeMove: params.getParams().freeMove,
           muted: params.getParams().muted,
+          speed: params.getParams().speed,
           volume: params.getParams().volume / 100,
           // the canvas belongs to the page, so the space is a border which makes the field smaller
           extraSpace: params.getParams().spaceWidth,
@@ -136,12 +126,15 @@
 
         // the url is the state: controls write to it, everything else reads from it
         const applyParams = () => {
-          const { freeMove: isFree, spaceWidth: width, muted, volume: level } = params.getParams();
+          const { freeMove: isFree, spaceWidth: width, muted, volume: level, speed: times } = params.getParams();
           freeMove.checked = isFree;
           game.setFreeMove(isFree);
           spaceWidth.value = width;
           byId("space-width-value").textContent = width;
           game.setExtraSpace(width);
+          speed.value = speedToPosition(times);
+          byId("speed-value").textContent = `x${times}`;
+          game.setSpeed(times);
           volume.value = level;
           byId("volume-value").textContent = level;
           game.setVolume(level / 100);
@@ -152,20 +145,11 @@
         applyParams();
         freeMove.addEventListener("change", () => params.setParam("freeMove", freeMove.checked));
         spaceWidth.addEventListener("input", () => params.setParam("spaceWidth", spaceWidth.valueAsNumber));
+        speed.addEventListener("input", () => params.setParam("speed", positionToSpeed(speed.valueAsNumber)));
         volume.addEventListener("input", () => params.setParam("volume", volume.valueAsNumber));
         mute.addEventListener("change", () => params.setParam("muted", mute.checked));
 
-        for (const button of speeds) {
-          button.addEventListener("click", () => {
-            game.setSpeed(Number(button.dataset.speed));
-            for (const other of speeds) {
-              other.classList.toggle("secondary", other !== button);
-              other.setAttribute("aria-pressed", String(other === button));
-            }
-          });
-        }
-
-        for (const control of [pause, mute, volume, restart, ...speeds, freeMove, spaceWidth]) {
+        for (const control of [pause, mute, volume, restart, speed, freeMove, spaceWidth]) {
           control.disabled = false;
         }
       } catch (error) {
