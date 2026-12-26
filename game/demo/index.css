@@ -91,6 +91,17 @@ main {
     }
   }
 
+  /* a popover has no look of its own, placement comes from popover.css */
+  .tooltip {
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #ffffff;
+    background: #3c4043;
+    border: 0;
+    border-radius: 4px;
+    --popover-offset: 6px;
+  }
+
   #status:empty {
     display: none;
   }
